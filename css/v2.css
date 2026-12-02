@@ -1,0 +1,393 @@
+/* =========================================================
+   DYB Training – home, v2
+   Full-screen photo hero, flat backgrounds (no grain), plain photos
+   (no notched frames or outline type), more legible type.
+   Loaded after style.css and v1.css; only overrides what v2 changes.
+   Responsive font sizes from the earlier files still apply, so type is
+   mostly retuned through weight / width / line-height, not the font shorthand.
+   ========================================================= */
+
+:root {
+    /* flat surfaces: the grain layers resolve to nothing */
+    --noise-light: none;
+    --noise-dark: none;
+
+    --muted: #485261;
+    --muted-dark: #b4bdc9;
+    --blue-ink: #1769c7;
+    --r: 4px;
+    --w-head: 112%;
+}
+
+body { font-size: 17px; line-height: 1.65; }
+
+/* ---------- type ---------- */
+
+.eyebrow {
+    gap: 0;
+    margin-bottom: 16px;
+    font: 700 13px/1.3 var(--f-body);
+    font-stretch: normal;
+    letter-spacing: .1em;
+}
+.eyebrow--blue, .eyebrow--navy { color: var(--blue-ink); }
+
+.h2, .h2--s {
+    font-weight: 700;
+    font-size: clamp(32px, 4vw, 56px);
+    font-stretch: var(--w-head);
+    line-height: 1.08;
+    letter-spacing: -.015em;
+    text-transform: none;
+}
+
+.section-head__intro { font-size: 17px; }
+.section--dark .section-head__intro { color: rgba(255, 255, 255, .78); }
+
+.why__sub, .reviews__sub {
+    font-weight: 700;
+    font-stretch: var(--w-head);
+    line-height: 1.3;
+}
+
+/* ---------- buttons & links ---------- */
+
+.btn {
+    min-height: 54px;
+    padding: 0 28px;
+    border-radius: var(--r);
+    font-size: 14px;
+    font-stretch: var(--w-head);
+    letter-spacing: .04em;
+}
+.btn--sm { min-height: 44px; padding: 0 18px; font-size: 13px; }
+.btn--lg { min-height: 60px; padding: 0 36px; font-size: 15px; }
+.btn--outline { border-color: rgba(255, 255, 255, .75); color: var(--white); }
+.btn--outline:hover { border-color: var(--white); background: var(--white); color: var(--navy); }
+
+.link-arrow { font-size: 13px; font-stretch: var(--w-head); letter-spacing: .06em; }
+
+/* ---------- header & menus ---------- */
+
+.header__phone, .burger { border-radius: var(--r); }
+.drop { border-radius: var(--r); }
+.drop__title { font-size: 15px; font-stretch: var(--w-head); }
+.drop__sub { font-size: 14px; color: rgba(255, 255, 255, .7); }
+
+.mmenu__link { font-weight: 700; font-stretch: var(--w-head); text-transform: none; }
+.mmenu__sub a { color: rgba(255, 255, 255, .78); }
+
+/* ---------- hero: duotone photo next to the giant headline ---------- */
+
+/* hero-coach.jpg is the whole coach-dribble photo mapped onto navy (shadows) -> muted steel blue #7790ad
+   (highlights) with ~/.claude/tools/duotone; nothing is cut out. The dark shirt and shadows are
+   the page navy, so the photo's own rectangle simply fades into the background */
+/* a little shorter than the screen so the tilted ticker below it shows whole on the first screen;
+   z-index keeps the next section (pulled up under the ticker) from painting over the hero's foot */
+.hero {
+    z-index: 1;
+    flex-direction: column; align-items: stretch;
+    min-height: calc(100vh - 48px); min-height: calc(100svh - 48px);
+    padding: var(--header-h) 0 0;
+    background: var(--navy);
+    color: var(--white);
+}
+
+/* scaled by viewport height; the coach's elbow is 429px into the 1871x1055 photo (.4066 of its
+   height) and sits at 47% of the hero width, so "Discover" ends before his shoulder */
+.hero__stage {
+    --h: min(calc(89.8vh - 48px), 850px);
+    position: absolute; z-index: 0; bottom: 0;
+    left: calc(47% - var(--h) * .4066);
+    height: var(--h);
+    aspect-ratio: 1871 / 1055;
+    pointer-events: none;
+}
+/* fades on the rectangle, not around the person: wide on the left (stops before the coach's
+   elbow at 23%), short at the top (his hair is already navy), right edge for very wide screens */
+.hero__figure {
+    display: block; width: 100%; height: 100%; object-fit: cover;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 10%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent, #000 22%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 10%);
+    mask-composite: intersect;
+}
+
+.hero__inner {
+    position: relative; z-index: 1;
+    flex: 1;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
+    padding-top: clamp(28px, 6vh, 72px);
+    /* room for the tilted ticker, which overlaps the hero's foot by ~36px */
+    padding-bottom: calc(clamp(36px, 6vh, 72px) + 40px);
+}
+.hero__copy .eyebrow { margin-bottom: 20px; font-size: 14px; }
+
+/* sized by width and height, so "Discover" ends before the figure's shoulder */
+.hero__title {
+    margin: 0;
+    font-size: clamp(52px, min(7.6vw, 13vh), 120px);
+    line-height: .9;
+}
+
+.hero__body { max-width: 480px; }
+.hero__lead {
+    margin: 0 0 28px;
+    font-size: clamp(16px, 1.25vw, 18px);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, .84);
+}
+
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- trainings & services (light section, the cards stay dark) ---------- */
+
+.section--light .section-head__intro { color: var(--muted); }
+
+.svc { overflow: hidden; border-radius: var(--r); color: var(--white); }
+.svc__media { clip-path: none; }
+.svc__title { font-weight: 700; font-stretch: var(--w-head); line-height: 1.2; }
+.svc__lead { font-size: 17px; color: var(--white); }
+.svc__text { font-size: 16px; line-height: 1.65; color: rgba(255, 255, 255, .76); }
+
+/* ---------- DYB in numbers: just the three figures, no heading ---------- */
+
+.figures { padding: clamp(64px, 8vw, 112px) 0; }
+/* three equal columns, each a big number with a short uppercase label under it, centred;
+   thin vertical rules on the column boundaries */
+.figures .stats {
+    display: flex; align-items: center;
+    gap: 0;
+    margin: 0;
+}
+.figures .stat {
+    position: relative; flex: 1 1 0;
+    flex-direction: column-reverse; justify-content: flex-start; align-items: center;
+    gap: clamp(12px, 1.2vw, 18px);
+    padding: 0 clamp(12px, 2vw, 32px); border: 0;
+    text-align: center;
+}
+.figures .stat + .stat::before {
+    content: ""; position: absolute; left: 0; top: -8px; bottom: -8px;
+    width: 1px; background: rgba(11, 23, 37, .18);
+    transform-origin: 50% 0;
+}
+.stat__n {
+    font-weight: 800; font-size: clamp(56px, 6.6vw, 108px); line-height: .82;
+    font-stretch: var(--w-head);
+    letter-spacing: -.035em;
+}
+.stat__n i { margin-left: .02em; }
+.stat__l {
+    margin: 0;
+    font: 700 clamp(12px, 1vw, 14px)/1.3 var(--f-body);
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--navy);
+}
+
+/* ---------- why DYB ---------- */
+
+/* "Kodėl DYB?" keeps the big v1 size (style.css .h2), not the smaller shared heading size */
+.why__intro .h2 { font-size: clamp(36px, 5.6vw, 84px); line-height: 1; }
+.why__intro p:not(.eyebrow), .team__copy p:not(.eyebrow) { color: var(--muted); }
+.point__n { font-weight: 700; font-stretch: var(--w-head); }
+.point__title { font-size: 20px; font-weight: 700; font-stretch: var(--w-head); line-height: 1.3; }
+.point p { font-size: 16px; line-height: 1.65; }
+
+/* ---------- nearest camps ---------- */
+
+.crow__title { font-weight: 700; font-stretch: var(--w-head); line-height: 1.1; text-transform: none; }
+.crow__meta { font-size: 16px; color: rgba(255, 255, 255, .72); }
+.crow__thumb, .crow:hover .crow__thumb { clip-path: none; filter: none; border-radius: var(--r); }
+.date__label { font: 700 12px/1.2 var(--f-body); letter-spacing: .08em; }
+.date__val { padding: 8px 10px 7px; border-radius: 3px; font-size: 15px; font-stretch: var(--w-head); }
+
+/* ---------- team (dark section) ---------- */
+
+.coach__media { border-radius: var(--r); }
+.section--dark .team__copy p:not(.eyebrow) { color: rgba(255, 255, 255, .78); }
+.section--dark .team__copy strong { color: var(--white); }
+
+/* ---------- testimonials ---------- */
+
+.section--paper { background: var(--paper); color: var(--navy); }
+
+.quote, .quote--main { clip-path: none; border-radius: var(--r); }
+.quote--main { min-height: 460px; }
+.quote--main .quote__mark { font-size: 112px; height: 52px; }
+.quote--main .quote__text {
+    font: 500 clamp(20px, 1.9vw, 27px)/1.5 var(--f-body);
+    font-stretch: normal;
+    letter-spacing: 0;
+}
+.quote__name { font-size: 17px; font-weight: 700; font-stretch: var(--w-head); }
+.quote__role { font: 700 12px/1.2 var(--f-body); letter-spacing: .08em; }
+/* the slider fixes each card's height, so the bigger text gets 3 lines and a smaller quote mark */
+.quote--sm .quote__mark { font-size: 56px; height: 24px; }
+.quote--sm .quote__text { margin: 12px 0 16px; font-size: 17px; color: rgba(255, 255, 255, .86); -webkit-line-clamp: 3; }
+.quote--sm .quote__name { font-size: 16px; }
+
+/* ---------- footer ---------- */
+
+.footer__title { font: 700 13px/1.2 var(--f-body); letter-spacing: .1em; }
+.footer__col > a { font-size: 16px; color: rgba(255, 255, 255, .78); }
+.footer__bottom { font-size: 14px; color: rgba(255, 255, 255, .62); }
+.social a { border-radius: var(--r); }
+
+.mbar__phone { border-radius: var(--r); }
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1023px) {
+    /* photo moves to the top, wider than the screen, fading out above the text */
+    .hero__stage { left: -5vw; top: calc(var(--header-h) + 4px); bottom: auto; width: 124vw; height: auto; }
+    .hero__figure {
+        -webkit-mask-image: linear-gradient(180deg, transparent, #000 10%, #000 52%, transparent 94%);
+        mask-image: linear-gradient(180deg, transparent, #000 10%, #000 52%, transparent 94%);
+    }
+    .hero__inner { justify-content: flex-end; gap: 28px; padding-top: 34vh; padding-top: 34svh; }
+    .hero__title { font-size: clamp(52px, 11vw, 104px); }
+}
+
+@media (max-width: 767px) {
+    body { font-size: 16px; }
+
+    .hero__stage { left: -19vw; width: 160vw; }
+    .hero__inner { gap: 24px; padding-bottom: 72px; }
+    .hero__title { font-size: 12.4vw; }
+    .hero__lead { font-size: 16px; }
+    .hero__actions .btn { flex: 1; padding: 0 16px; }
+
+    .figures .stats { flex-direction: column; align-items: stretch; gap: 0; }
+    .figures .stat, .figures .stat + .stat {
+        gap: 10px; padding: 22px 0;
+        border-top: 1px solid rgba(11, 23, 37, .18);
+    }
+    .figures .stat:last-child { border-bottom: 1px solid rgba(11, 23, 37, .18); }
+    .figures .stat + .stat::before { display: none; }
+    .stat__n { font-size: 48px; }
+    .stat__l { text-align: center; }
+
+    .point__title { font-size: 18px; }
+    .quote--main .quote__text { font-size: 19px; }
+}
+
+/* =========================================================
+   Motion layer (js/fx-v2.js). Everything sits under .fx, which the head
+   script sets only when reduced motion is not requested, so without it the
+   page is simply static.
+   ========================================================= */
+
+/* scroll progress line above the header */
+.fx-progress {
+    position: fixed; inset: 0 0 auto; z-index: 60;
+    height: 3px;
+    background: var(--lime);
+    transform: scaleX(0); transform-origin: 0 50%;
+    pointer-events: none;
+}
+
+/* ---------- hero intro ---------- */
+
+.fx .hero__stage { will-change: transform; }
+.fx .hero__figure { opacity: 0; transform: scale(1.12); transform-origin: 60% 70%; }
+.fx.is-loaded .hero__figure {
+    opacity: 1; transform: none;
+    transition: opacity 1.4s ease, transform 2.4s cubic-bezier(.16, .8, .24, 1);
+}
+
+/* each title line rises out of its own box: translating down by its height while
+   clipping the same amount off the bottom keeps the visible window fixed */
+.fx .hero__title.reveal { opacity: 1; transform: none; transition: none; }
+.fx .hero__title > span {
+    transform: translateY(100%);
+    clip-path: inset(-20% -6% 100% -6%);
+}
+.fx.is-loaded .hero__title > span {
+    transform: none;
+    clip-path: inset(-20% -6% -20% -6%);
+    transition: transform 1s cubic-bezier(.2, .8, .2, 1), clip-path 1s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* eyebrow, lead, buttons wait for the intro as well (delays come from fx-v2.js) */
+.fx .hero .reveal:not(.hero__title) { opacity: 0; transform: translateY(24px); }
+.fx.is-loaded .hero .reveal.is-in:not(.hero__title) { opacity: 1; transform: none; }
+
+/* the ticker is driven by JS (speed follows scrolling) and slides up after the title */
+.fx .ticker__track { animation: none; will-change: transform; }
+.fx .ticker { opacity: 0; translate: 0 40px; }
+.fx.is-loaded .ticker { opacity: 1; translate: 0 0; transition: opacity .8s ease 1.05s, translate 1s cubic-bezier(.2, .8, .2, 1) 1.05s; }
+
+/* ---------- section headings: same masked rise as the hero lines ---------- */
+
+.fx .section-head.reveal .h2,
+.fx .why__intro.reveal .h2,
+.fx .team__copy.reveal .h2 {
+    transform: translateY(100%);
+    clip-path: inset(-20% -5% 100% -5%);
+    transition: transform 1s cubic-bezier(.2, .8, .2, 1) .1s, clip-path 1s cubic-bezier(.2, .8, .2, 1) .1s;
+}
+.fx .section-head.reveal.is-in .h2,
+.fx .why__intro.reveal.is-in .h2,
+.fx .team__copy.reveal.is-in .h2 {
+    transform: none;
+    clip-path: inset(-20% -5% -20% -5%);
+}
+
+/* ---------- photos ---------- */
+
+/* training cards: the photo settles from a slight zoom */
+.fx .svc.reveal .svc__media img { transform: scale(1.18); transition: transform 1.6s cubic-bezier(.16, .8, .24, 1); }
+.fx .svc.reveal.is-in .svc__media img { transform: none; }
+.fx .svc.reveal.is-in:hover .svc__media img { transform: scale(1.05); }
+
+/* camp thumbnails wipe in from the left */
+.fx .crow.reveal .crow__thumb { clip-path: inset(0 100% 0 0 round var(--r)); transition: clip-path 1s cubic-bezier(.65, 0, .35, 1) .15s; }
+.fx .crow.reveal.is-in .crow__thumb { clip-path: inset(0 0 0 0 round var(--r)); }
+
+/* coach portraits: a curtain opens upwards while the photo settles */
+.fx .team__photos.reveal .coach__media { clip-path: inset(100% 0 0 0 round var(--r)); transition: clip-path 1.2s cubic-bezier(.65, 0, .35, 1); }
+.fx .team__photos.reveal .coach__media:nth-child(2) { transition-delay: .18s; }
+.fx .team__photos.reveal .coach__media img { transform: scale(1.25); transition: transform 1.8s cubic-bezier(.16, .8, .24, 1); }
+.fx .team__photos.reveal .coach__media:nth-child(2) img { transition-delay: .18s; }
+.fx .team__photos.reveal.is-in .coach__media { clip-path: inset(0 0 0 0 round var(--r)); }
+.fx .team__photos.reveal.is-in .coach__media img { transform: none; }
+
+/* ---------- DYB in numbers: the top rules draw in, the numbers count up ---------- */
+
+.fx .stat__n { font-variant-numeric: tabular-nums; }
+/* the dividers grow downwards as the figures appear */
+.fx .figures .stat + .stat::before { transform: scaleY(0); transition: transform 1s cubic-bezier(.65, 0, .35, 1) .2s; }
+.fx .figures .stat.is-in + .stat.is-in::before { transform: none; }
+
+/* ---------- hover details ---------- */
+
+/* why-DYB points: a blue rule runs along the top and the number nudges right */
+.point { position: relative; }
+.point::before {
+    content: ""; position: absolute; left: -1px; right: 0; top: -1px; height: 3px;
+    background: var(--blue-ink);
+    transform: scaleX(0); transform-origin: 0 50%;
+    transition: transform .5s var(--ease);
+}
+.point:hover::before { transform: none; }
+.point__n { display: inline-block; transition: translate .4s var(--ease); }
+.point:hover .point__n { translate: 6px 0; }
+
+/* buttons: a light sheen sweeps across on hover */
+.btn { position: relative; overflow: hidden; isolation: isolate; }
+.btn::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(105deg, transparent 35%, rgba(198, 247, 45, .55) 50%, transparent 65%);
+    transform: translateX(-110%);
+    pointer-events: none;
+}
+.btn:hover::after { transform: translateX(110%); transition: transform .7s ease; }
+
+/* ---------- footer wordmark rises into place ---------- */
+
+.fx .footer__mark svg { transform: translateY(60%); transition: transform 1.6s cubic-bezier(.16, .8, .24, 1); }
+.fx .footer__mark.is-in svg { transform: none; }
+
+@media (max-width: 767px) {
+}
