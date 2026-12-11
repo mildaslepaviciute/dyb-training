@@ -133,10 +133,6 @@
 /* ---------- Telefonas ---------- */
 
 @media (max-width: 760px) {
-  /* „INDIVIDUALIOS“ – vienas ilgas žodis, kuris negali persikelti */
-  .ind-hero .hero-18 {
-    font-size: 8.4vw;
-  }
   .ind-skills {
     grid-template-columns: 1fr;
   }

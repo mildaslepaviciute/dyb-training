@@ -3,23 +3,8 @@
 
 /* ---------- Hero ---------- */
 
-/* trijų eilučių antraštė ilgesnė nei kitų puslapių, todėl šiek tiek mažesnė */
-.trn-hero .hero-18 {
-  font-size: clamp(48px, 7.2vw, 112px);
-  line-height: 1;   /* vietos nosinėms (Į, Ų) ir taškui virš Ė tarp eilučių */
-}
-
 .trn-hero .hero-3 {
   object-position: 64% 50%;
-}
-
-/* pirmoji pastraipa stiklo bloke, bet paprastu baltu tekstu (ne žaliu šūkiu) */
-.trn-hero__lead {
-  font-family: "Gilroy","Plus Jakarta Sans",system-ui,sans-serif;
-  font-size: clamp(18px, 1.5vw, 21px);
-  font-weight: 500;
-  line-height: 1.45;
-  color: #ffffff;
 }
 
 /* ---------- Treniruočių pasirinkimas ---------- */
@@ -178,9 +163,6 @@
 /* ---------- Telefonas ---------- */
 
 @media (max-width: 760px) {
-  .trn-hero .hero-18 {
-    font-size: 10.4vw;
-  }
   .trn-cards {
     grid-template-columns: 1fr;
   }

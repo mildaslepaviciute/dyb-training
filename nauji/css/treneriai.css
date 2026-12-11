@@ -51,9 +51,6 @@
 }
 
 @media (max-width: 760px) {
-  .tr-hero .hero-18 {
-    font-size: 13vw;
-  }
   /* komanda telefone: nuotrauka kairėje, tekstas dešinėje */
   #komanda .pg-coaches {
     grid-template-columns: 1fr;

@@ -396,9 +396,6 @@
 /* ---------- Telefonas ---------- */
 
 @media (max-width: 760px) {
-  .cmp-hero .hero-18 {
-    font-size: 10.4vw;
-  }
   /* trys faktai telefone – eilutės: reikšmė kairėje, paaiškinimas dešinėje */
   .cmp-hero .pg-facts--3 {
     grid-template-columns: 1fr;

@@ -32,3 +32,151 @@
   color: #0b1725;
   opacity: .72;
 }
+
+/* ---------- Viskas, ką reikia žinoti (praktinė informacija) ----------
+   Tamsi sekcija be šviesaus bloko (po jos einančios registracija ir DUK – blokuose).
+   Eina po tamsios trenerių sekcijos, todėl jas skiria tik plona linija, ne dvigubas tarpas. */
+
+.stovyklos-1 + .stk-info {
+  padding-top: 0;
+}
+
+.stk-info::before {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-bottom: clamp(40px, 5vw, 72px);
+  background: rgba(255,255,255,.12);
+}
+
+/* dvi kolonos: kairėje pamainos, dešinėje detalės */
+.stk-info__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.stk-shifts {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* pamaina: didelis numeris kairėje, data dešinėje */
+.stk-shift {
+  display: grid;
+  grid-template-columns: clamp(76px, 7vw, 104px) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  padding: clamp(20px, 2.2vw, 30px) clamp(22px, 2.6vw, 36px);
+  border-radius: 28px;
+  background: #0f1e30;
+  border: 1px solid rgba(255,255,255,.1);
+  color: #ffffff;
+}
+
+.stk-shift__n {
+  font-size: clamp(48px, 4.6vw, 68px);
+  font-weight: 700;
+  line-height: .9;
+  letter-spacing: 0;
+  color: #c6f72d;
+}
+
+.stk-shift__body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stk-shift__label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #b4bdc9;
+}
+
+.stk-shift__date {
+  font-size: clamp(24px, 2.2vw, 32px);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.stk-shift__note {
+  margin-top: 2px;
+  font-size: 14px;
+  color: #b4bdc9;
+}
+
+/* detalės: sąrašas, kiekviena eilutė – pavadinimas kairėje, reikšmė dešinėje */
+/* ištempta iki pamainų stulpelio aukščio, eilutės pasiskirsto tolygiai */
+.stk-facts {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 6px clamp(22px, 2.6vw, 36px);
+  border-radius: 28px;
+  border: 1px solid rgba(255,255,255,.14);
+}
+
+.stk-facts > div {
+  display: grid;
+  grid-template-columns: minmax(120px, .7fr) minmax(0, 1.3fr);
+  align-content: center;
+  gap: 6px 24px;
+  flex: 1;
+  padding: 22px 0;
+}
+
+.stk-facts > div + div {
+  border-top: 1px solid rgba(255,255,255,.14);
+}
+
+.stk-facts dt {
+  padding-top: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #c6f72d;
+}
+
+.stk-facts dd {
+  margin: 0;
+  font-size: clamp(16px, 1.3vw, 18px);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.stk-facts a {
+  border-bottom: 1.5px solid #c6f72d;
+}
+
+@media (max-width: 960px) {
+  .stk-info__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .stk-shift {
+    gap: 14px;
+    padding: 18px 20px;
+  }
+  .stk-shift__date {
+    font-size: 22px;
+  }
+  .stk-facts {
+    padding: 4px 20px;
+  }
+  .stk-facts > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 18px 0;
+  }
+}

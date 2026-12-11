@@ -10,10 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="css/style.css?v=202612111520">
-<link rel="stylesheet" href="css/pages.css?v=202612111520">
-<link rel="stylesheet" href="css/buttons.css?v=202612111520">
-<link rel="stylesheet" href="css/stovykla.css?v=202612111520">
+<link rel="stylesheet" href="css/style.css?v=202612111621">
+<link rel="stylesheet" href="css/pages.css?v=202612111621">
+<link rel="stylesheet" href="css/buttons.css?v=202612111621">
+<link rel="stylesheet" href="css/stovykla.css?v=202612111621">
 <script>if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rv-on');</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
 <a class="hero-6" href="index.html" aria-label="DYB Training – pradžia"><img class="hero-7" src="img/logo-dyb-training.svg" alt=""></a>
 <nav class="hero-8" aria-label="Pagrindinis meniu">
 <a class="nl hero-9" href="apie.html">Apie DYB</a>
-<a class="nl hero-9" href="treniruotes.html">Treniruotės</a>
+<div class="nav-dd"><a class="nl hero-9" href="treniruotes.html">Treniruotės<svg class="nav-dd__chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="nav-dd__menu"><div class="nav-dd__panel"><a class="nav-dd__link" href="grupines.html">Grupinės treniruotės</a><a class="nav-dd__link" href="individualios.html">Individualios treniruotės</a><a class="nav-dd__link" href="dr-dish.html">Treniruotės su Dr.&nbsp;Dish mašina</a></div></div></div>
 <a class="nl hero-9 is-active" href="stovyklos.html">Stovyklos</a>
 <a class="nl hero-9" href="treneriai.html">Treneriai</a>
 <a class="nl hero-9" href="atributika.html">Atributika</a>
@@ -37,13 +37,13 @@
 <div class="hero-10">
 <a class="nl hero-11" href="tel:+37060000000" aria-label="Skambinti +370 600 00000">+370 600 00000<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" fill="currentColor"></path></svg></a>
 <a class="hero-12" href="index.html#treniruotes">Registracija</a>
-<details class="mm"><summary class="hero-13" aria-label="Meniu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6h14M2 12h14" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></summary><div class="hero-14"><a class="nl hero-15" href="apie.html">Apie DYB</a><a class="nl hero-15" href="treniruotes.html">Treniruotės</a><a class="nl hero-15 is-active" href="stovyklos.html">Stovyklos</a><a class="nl hero-15" href="treneriai.html">Treneriai</a><a class="nl hero-15" href="atributika.html">Atributika</a><a class="nl hero-15" href="tel:+37060000000">+370 600 00000</a></div></details>
+<details class="mm"><summary class="hero-13" aria-label="Meniu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6h14M2 12h14" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></summary><div class="hero-14"><a class="nl hero-15" href="apie.html">Apie DYB</a><a class="nl hero-15" href="treniruotes.html">Treniruotės</a><a class="nl hero-15 nav-sub" href="grupines.html">Grupinės treniruotės</a><a class="nl hero-15 nav-sub" href="individualios.html">Individualios treniruotės</a><a class="nl hero-15 nav-sub" href="dr-dish.html">Treniruotės su Dr.&nbsp;Dish mašina</a><a class="nl hero-15 is-active" href="stovyklos.html">Stovyklos</a><a class="nl hero-15" href="treneriai.html">Treneriai</a><a class="nl hero-15" href="atributika.html">Atributika</a><a class="nl hero-15" href="tel:+37060000000">+370 600 00000</a></div></details>
 </div>
 </header>
 
 <div class="pg-hero__head">
 <nav class="pg-crumbs" aria-label="Naršymo kelias"><a href="index.html">Pagrindinis</a><span aria-hidden="true">/</span><a href="stovyklos.html">Stovyklos</a><span aria-hidden="true">/</span><span aria-current="page">Žiemos stovykla Kaune</span></nav>
-<h1 class="h hero-18"><span>Žiemos stovykla</span><span class="hero-19">Kaune</span></h1>
+<h1 class="h hero-18">Žiemos stovykla Kaune</h1>
 </div>
 
 <div class="pg-hero__cols">
@@ -53,7 +53,13 @@
 <a class="hero-26" href="#registracija">Registruotis<span class="hero-27"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></span></a>
 </div>
 <div class="pg-hero__side">
-<dl class="pg-facts" aria-label="Faktai"><div><dt>Gruodžio 19–21, 27–29 ir sausio 1–3 d.</dt><dd class="h">3 pamainos</dd></div><div><dt>Vieta</dt><dd class="h">Kaunas</dd></div><div><dt>Be nakvynės ir maitinimo</dt><dd class="h">Dieninė</dd></div><div><dt>Dalyvių amžius</dt><dd class="h">8–18 metų</dd></div></dl>
+<dl class="pg-facts" aria-label="Faktai">
+<div><dt>Gruodžio 19–21, 27–29 ir sausio 1–3 d.</dt><dd class="h">3 pamainos</dd></div>
+<div><dt>Vieta</dt><dd class="h">Kaunas</dd></div>
+<div><dt>Be nakvynės ir maitinimo</dt><dd class="h">Dieninė</dd></div>
+<div><dt>Dalyvių amžius</dt><dd class="h">8–18 metų</dd></div>
+<div><dt>registruojantis iki <span class="ph">[data]</span>, vėliau 190&nbsp;€</dt><dd class="h">170&nbsp;€</dd></div>
+</dl>
 </div>
 </div>
 </div>
@@ -105,13 +111,25 @@
 </section>
 
 <!-- PRAKTINĖ INFORMACIJA -->
-<section class="treniruotes-1" id="informacija">
-<div class="pg-faq__grid">
-<div class="pg-faq__head rv">
-<p class="treniruotes-4">Informacija</p>
-<h2 class="h treniruotes-5">Praktinė informacija</h2>
+<section class="stovyklos-1 stk-info" id="informacija">
+<div class="treniruotes-2 rv">
+<div class="treniruotes-3">
+<p class="stovyklos-3">Informacija</p>
+<h2 class="h treniruotes-5">Ką svarbu žinoti</h2>
 </div>
-<dl class="pg-kv rv"><div><dt>I pamaina</dt><dd>Gruodžio 19–21 d.</dd></div><div><dt>II pamaina</dt><dd>Gruodžio 27–29 d.</dd></div><div><dt>III pamaina</dt><dd>Sausio 1–3 d. <small>Sausio 1 d. renkamės į pirmąją vakarinę treniruotę.</small></dd></div><div><dt>Amžius</dt><dd>8–18 metų</dd></div><div><dt>Formatas</dt><dd>Dieninė stovykla, be nakvynės ir maitinimo</dd></div><div><dt>Kaina</dt><dd>170 € registruojantis iki <span class="ph">[data]</span>, vėliau 190 €</dd></div><div><dt>Informacija telefonu</dt><dd><a href="tel:+37067277988">+370 672 77988</a></dd></div></dl>
+</div>
+<div class="stk-info__grid">
+<ol class="stk-shifts stg" aria-label="Pamainos">
+<li class="stk-shift rv"><span class="h stk-shift__n">I</span><div class="stk-shift__body"><p class="stk-shift__label">pamaina</p><p class="h stk-shift__date">Gruodžio 19–21 d.</p></div></li>
+<li class="stk-shift rv"><span class="h stk-shift__n">II</span><div class="stk-shift__body"><p class="stk-shift__label">pamaina</p><p class="h stk-shift__date">Gruodžio 27–29 d.</p></div></li>
+<li class="stk-shift rv"><span class="h stk-shift__n">III</span><div class="stk-shift__body"><p class="stk-shift__label">pamaina</p><p class="h stk-shift__date">Sausio 1–3 d.</p><p class="stk-shift__note">Sausio 1 d. renkamės į pirmąją vakarinę treniruotę.</p></div></li>
+</ol>
+<dl class="stk-facts rv">
+<div><dt>Amžius</dt><dd>8–18 metų</dd></div>
+<div><dt>Formatas</dt><dd>Dieninė stovykla, be nakvynės ir maitinimo</dd></div>
+<div><dt>Kaina</dt><dd>170&nbsp;€ registruojantis iki <span class="ph">[data]</span>, vėliau 190&nbsp;€</dd></div>
+<div><dt>Informacija telefonu</dt><dd><a href="tel:+37067277988">+370 672 77988</a></dd></div>
+</dl>
 </div>
 </section>
 
@@ -204,8 +222,8 @@
 </footer>
 
 </div>
-<script src="js/script.js?v=202612111520" defer></script>
-<script src="js/reveal.js?v=202612111520" defer></script>
-<script src="js/form.js?v=202612111520" defer></script>
+<script src="js/script.js?v=202612111621" defer></script>
+<script src="js/reveal.js?v=202612111621" defer></script>
+<script src="js/form.js?v=202612111621" defer></script>
 </body>
 </html>

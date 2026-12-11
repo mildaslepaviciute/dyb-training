@@ -174,3 +174,79 @@ a.treniruotes-8:hover > img {
 #treniruotes .card h3, #treniruotes .card h3+span, #treniruotes .card h3+span+span {
   min-height: 0;
 }
+
+/* ---------- Meniu: „Treniruotės“ išskleidžiamas sąrašas ----------
+   Kompiuteryje – atsiveria užvedus arba fokusavus (klaviatūra); telefono meniu – sub-punktai po „Treniruotės“. */
+
+.nav-dd {
+  position: relative;
+  display: flex;
+}
+
+.nav-dd > .hero-9 {
+  gap: 6px;
+}
+
+.nav-dd__chev {
+  transition: transform .25s;
+}
+
+.nav-dd:hover .nav-dd__chev, .nav-dd:focus-within .nav-dd__chev {
+  transform: rotate(180deg);
+}
+
+/* viršutinis tarpas – „tiltas“, kad pelė nepamestų meniu */
+.nav-dd__menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 20;
+  padding-top: 12px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 6px);
+  transition: opacity .2s, transform .2s, visibility .2s;
+}
+
+.nav-dd:hover .nav-dd__menu, .nav-dd:focus-within .nav-dd__menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.nav-dd__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  border-radius: 22px;
+  background: rgba(20,21,23,.96);
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 18px 40px rgba(0,0,0,.35);
+}
+
+.nav-dd__link {
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #ffffff;
+  transition: background-color .2s;
+}
+
+.nav-dd__link:hover, .nav-dd__link.is-active {
+  background: rgba(255,255,255,.1);
+  opacity: 1;
+}
+
+/* telefono meniu */
+.nav-sub {
+  padding: 10px 18px 10px 34px;
+  font-size: 15px;
+  color: rgba(255,255,255,.72);
+}
+
+.nav-sub.is-active {
+  color: #ffffff;
+}
