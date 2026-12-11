@@ -1,0 +1,81 @@
+/* DYB Training – „Grupinės treniruotės“ puslapis
+   Kraunamas po css/style.css ir css/pages.css; čia tik šio puslapio blokai. */
+
+/* Hero su faktais, „Kam skirtos“ (tekstas + nuotrauka) ir forma – bendri blokai, žr. css/pages.css */
+
+/* ---------- Kokius įgūdžius laviname (3 × 2) ---------- */
+
+.grp-skills__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.grp-skill {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  border-radius: 28px;
+  background: #0f1e30;
+  border: 1px solid rgba(255,255,255,.1);
+}
+
+.grp-skill__icon {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  background: #c6f72d;
+  color: #0b1725;
+  display: grid;
+  place-items: center;
+}
+
+.grp-skill__title {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.grp-skill__text {
+  font-size: 15px;
+  color: #b4bdc9;
+}
+
+.grp-skill {
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s;
+}
+
+.grp-skill:hover {
+  border-color: rgba(198,247,45,.55);
+}
+
+.rv-on .grp-skill.rv.is-in:hover {
+  transform: translateY(-6px);
+}
+
+/* ---------- Kaip vyksta ---------- */
+
+.grp-how .kodel-8 {
+  gap: 14px;
+}
+
+/* ---------- Planšetė ---------- */
+
+@media (max-width: 1100px) {
+  .grp-skills__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Telefonas ---------- */
+
+@media (max-width: 760px) {
+  .grp-skills__grid {
+    grid-template-columns: 1fr;
+  }
+  .grp-skill {
+    padding: 22px;
+  }
+}

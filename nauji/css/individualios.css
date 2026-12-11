@@ -1,0 +1,163 @@
+/* DYB Training – „Individualios treniruotės“ puslapis
+   Kraunamas po css/style.css ir css/pages.css; čia tik šio puslapio blokai.
+   Hero su faktais, tekstas + nuotrauka, kortelės, etapai, forma ir DUK – bendri, žr. pages.css. */
+
+/* ---------- Hero ---------- */
+
+.ind-hero .hero-3 {
+  object-position: 30% 40%;
+}
+
+/* ---------- Kam skirtos ---------- */
+
+.ind-for__photo img {
+  object-position: 40% 30%;
+}
+
+/* ---------- Ką galima tobulinti (tamsi sekcija) ---------- */
+
+.ind-skills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ind-skill {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 24px 10px 10px;
+  border-radius: 999px;
+  background: #0f1e30;
+  border: 1px solid rgba(255,255,255,.1);
+  font-size: clamp(16px, 1.3vw, 19px);
+  font-weight: 600;
+  line-height: 1.2;
+  transition: border-color .35s;
+}
+
+.ind-skill:hover {
+  border-color: rgba(198,247,45,.55);
+}
+
+.ind-skill__icon {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #c6f72d;
+  color: #0b1725;
+  display: grid;
+  place-items: center;
+}
+
+/* baigiamasis teiginys – didelis tekstas, antra dalis žalia (be ikonos) */
+.ind-note {
+  padding-right: max(0px, 100% - 1000px); /* linija per visą plotį, tekstas – iki 1000px */
+  margin-top: clamp(44px, 5vw, 72px);
+  padding-top: clamp(32px, 4vw, 56px);
+  border-top: 1px solid rgba(255,255,255,.12);
+  font-size: clamp(26px, 3.2vw, 46px);
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.ind-note__hl {
+  color: #c6f72d;
+}
+
+/* ---------- Kaip vyksta: nuoroda į Dr. Dish ---------- */
+
+.ind-dish {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 14px;
+  padding: 12px 12px 12px 12px;
+  border-radius: 999px;
+  background: #0b1725;
+  color: #ffffff;
+}
+
+.ind-dish__icon {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #c6f72d;
+  color: #0b1725;
+  display: grid;
+  place-items: center;
+}
+
+.ind-dish__text {
+  flex: 1;
+  font-size: clamp(15px, 1.2vw, 17px);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.ind-dish__arrow {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0b1725;
+  display: grid;
+  place-items: center;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1);
+}
+
+.ind-dish:hover .ind-dish__arrow {
+  transform: rotate(45deg);
+}
+
+/* ---------- Kaip pradėti ---------- */
+
+.ind-start .pg-steps {
+  margin-bottom: clamp(36px, 4vw, 56px);
+}
+
+/* ---------- Planšetė ---------- */
+
+@media (max-width: 1100px) {
+  .ind-skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Telefonas ---------- */
+
+@media (max-width: 760px) {
+  /* „INDIVIDUALIOS“ – vienas ilgas žodis, kuris negali persikelti */
+  .ind-hero .hero-18 {
+    font-size: 8.4vw;
+  }
+  .ind-skills {
+    grid-template-columns: 1fr;
+  }
+  .ind-skill {
+    padding: 8px 18px 8px 8px;
+  }
+  .ind-skill__icon {
+    width: 46px;
+    height: 46px;
+  }
+  .ind-dish {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 18px;
+    border-radius: 28px;
+  }
+  .ind-dish__text {
+    flex-basis: calc(100% - 70px);
+  }
+  .ind-dish__arrow {
+    margin-left: auto;
+  }
+}

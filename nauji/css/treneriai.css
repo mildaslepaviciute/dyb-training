@@ -1,0 +1,82 @@
+/* DYB Training – „Treneriai“ puslapis
+   Kraunamas po css/style.css ir css/pages.css; čia tik šio puslapio blokai.
+   Tekstas + nuotrauka, trenerių kortelės ir žalias kvietimas – bendri, žr. pages.css. */
+
+/* ---------- Hero ---------- */
+
+.tr-hero .hero-3 {
+  object-position: 55% 35%;
+}
+
+/* ---------- Tomas Bakanauskas ---------- */
+
+.tr-role {
+  margin-top: -2px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #1769c7;
+}
+
+.tr-founder__photo img {
+  object-position: 50% 20%;
+}
+
+.tr-note {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0b1725;
+}
+
+.tr-note__icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #c6f72d;
+  color: #0b1725;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Komanda: kol nuotraukų nėra, kortelės kvadratinės ---------- */
+
+#komanda .pg-coach__photo {
+  aspect-ratio: 1 / 1;
+}
+
+@media (max-width: 760px) {
+  .tr-hero .hero-18 {
+    font-size: 13vw;
+  }
+  /* komanda telefone: nuotrauka kairėje, tekstas dešinėje */
+  #komanda .pg-coaches {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  #komanda .pg-coach {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    column-gap: 16px;
+    row-gap: 4px;
+    align-content: start;
+  }
+  #komanda .pg-coach__photo {
+    grid-row: 1 / span 3;
+    margin: 0;
+  }
+  #komanda .pg-coach > :not(.pg-coach__photo) {
+    grid-column: 2;
+  }
+  #komanda .pg-coach__ph {
+    font-size: 34px;
+  }
+  .tr-note {
+    align-items: flex-start;
+  }
+}

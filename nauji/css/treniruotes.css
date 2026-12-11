@@ -1,0 +1,197 @@
+/* DYB Training – „Treniruotės“ puslapis
+   Kraunamas po css/style.css ir css/pages.css; čia tik šio puslapio blokai. */
+
+/* ---------- Hero ---------- */
+
+/* trijų eilučių antraštė ilgesnė nei kitų puslapių, todėl šiek tiek mažesnė */
+.trn-hero .hero-18 {
+  font-size: clamp(48px, 7.2vw, 112px);
+  line-height: 1;   /* vietos nosinėms (Į, Ų) ir taškui virš Ė tarp eilučių */
+}
+
+.trn-hero .hero-3 {
+  object-position: 64% 50%;
+}
+
+/* pirmoji pastraipa stiklo bloke, bet paprastu baltu tekstu (ne žaliu šūkiu) */
+.trn-hero__lead {
+  font-family: "Gilroy","Plus Jakarta Sans",system-ui,sans-serif;
+  font-size: clamp(18px, 1.5vw, 21px);
+  font-weight: 500;
+  line-height: 1.45;
+  color: #ffffff;
+}
+
+/* ---------- Treniruočių pasirinkimas ---------- */
+
+.trn-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.trn-card {
+  min-height: 600px;
+}
+
+/* didelė kortelė – didesnė antraštė */
+.trn-card .treniruotes-14 {
+  font-size: clamp(28px, 2.5vw, 36px);
+  line-height: 1.08;
+}
+
+.trn-card__top {
+  position: relative;
+  display: flex;
+}
+
+.trn-chip {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(20,21,23,.42);
+  border: 1px solid rgba(255,255,255,.24);
+  backdrop-filter: blur(14px);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* tekstai be rezervuotų aukščių – blokas prisiglaudžia prie kortelės apačios, todėl mygtukai lieka vienoje linijoje,
+   o trumpesnis tekstas (pvz. vienos eilutės paantraštė) nepalieka tuščių tarpų */
+
+.trn-card__btn {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+  padding: 6px 6px 6px 22px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0b1725;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.trn-card__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #c6f72d;
+  display: grid;
+  place-items: center;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1);
+}
+
+.trn-card:hover {
+  opacity: 1;
+}
+
+.trn-card:hover .trn-card__icon {
+  transform: rotate(45deg);
+}
+
+/* ---------- Bendras požiūris ---------- */
+
+.trn-approach {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 5vw, 64px);
+}
+
+.trn-approach__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: 32px clamp(32px, 5vw, 80px);
+  align-items: end;
+}
+
+.trn-approach__text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #b4bdc9;
+}
+
+.trn-approach__text p:first-child {
+  color: #ffffff;
+  font-size: clamp(18px, 1.4vw, 20px);
+  line-height: 1.5;
+}
+
+.trn-principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trn-principle {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 26px 18px 18px;
+  border-radius: 28px;
+  background: #0f1e30;
+  border: 1px solid rgba(255,255,255,.1);
+  font-size: clamp(17px, 1.4vw, 20px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.trn-principle__icon {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #c6f72d;
+  color: #0b1725;
+  display: grid;
+  place-items: center;
+}
+
+/* Žalias „Nežinai, kurią…“ blokas – bendras .pg-cta, žr. css/pages.css */
+
+/* ---------- Planšetė ---------- */
+
+@media (max-width: 1100px) {
+  .trn-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+  .trn-cards > :last-child {
+    grid-column: 1 / -1;
+    min-height: 480px;
+  }
+}
+
+@media (max-width: 960px) {
+  .trn-approach__grid {
+    grid-template-columns: 1fr;
+  }
+  .trn-principles {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Telefonas ---------- */
+
+@media (max-width: 760px) {
+  .trn-hero .hero-18 {
+    font-size: 10.4vw;
+  }
+  .trn-cards {
+    grid-template-columns: 1fr;
+  }
+  .trn-card, .trn-cards > :last-child {
+    min-height: 500px;
+  }
+  .trn-principle {
+    padding: 14px 20px 14px 14px;
+  }
+  .trn-principle__icon {
+    width: 52px;
+    height: 52px;
+  }
+}

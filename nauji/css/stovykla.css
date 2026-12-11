@@ -1,0 +1,34 @@
+/* DYB Training – atskiros stovyklos puslapis (šablonas: „Žiemos stovykla Kaune“)
+   Kraunamas po css/style.css ir css/pages.css; čia tik šio puslapio blokai.
+   Hero su faktais, kortelės, trenerių kortelės, praktinė informacija, registracijos forma ir DUK – bendri, žr. pages.css. */
+
+/* ---------- Hero ---------- */
+
+.stk-hero .hero-3 {
+  object-position: 50% 40%;
+}
+
+.stk-hero .cmp-status {
+  margin: 0;
+  backdrop-filter: blur(14px);
+  background: rgba(20,21,23,.55);
+  border: 1px solid rgba(198,247,45,.35);
+}
+
+/* ilgas pamainų paaiškinimas po „3 pamainos“ */
+.stk-hero .pg-facts dt {
+  line-height: 1.35;
+}
+
+/* ---------- Treneriai ---------- */
+
+.stk-coaches__more {
+  margin-top: clamp(32px, 4vw, 48px);
+}
+
+/* ---------- Registracija ---------- */
+
+.pg-contact .pg-form__info .treniruotes-4 {
+  color: #0b1725;
+  opacity: .72;
+}

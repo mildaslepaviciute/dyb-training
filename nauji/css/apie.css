@@ -1,0 +1,292 @@
+/* DYB Training – „Apie DYB“ puslapis
+   Kraunamas po css/style.css ir css/pages.css: naudoja pradžios puslapio klases (meniu, sekcijos,
+   kortelės, bėganti eilutė, poraštė) ir prideda tik šiam puslapiui reikalingus blokus. */
+
+/* ---------- DYB istorija ---------- */
+
+.apie-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  gap: clamp(32px, 5vw, 88px);
+  align-items: center;
+}
+
+.apie-story__text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: #485261;
+}
+
+.apie-story__text .treniruotes-5 {
+  margin-bottom: 14px;
+  color: #0b1725;
+}
+
+.apie-lead {
+  font-size: clamp(19px, 1.55vw, 22px);
+  font-weight: 500;
+  line-height: 1.45;
+  color: #0b1725;
+}
+
+.apie-callout {
+  margin-top: 10px;
+  padding: 26px 28px;
+  border-radius: 28px;
+  background: #ffffff;
+  color: #0b1725;
+  font-size: clamp(18px, 1.5vw, 21px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.apie-story__media {
+  position: relative;
+}
+
+.apie-story__photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #0b1725;
+}
+
+.apie-story__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% 50%;
+}
+
+.apie-badge {
+  position: absolute;
+  left: -28px;
+  bottom: 36px;
+  width: 152px;
+  height: 152px;
+  border-radius: 50%;
+  background: #c6f72d;
+  color: #0b1725;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-shadow: 0 0 0 10px #f2f3f5;
+}
+
+.apie-badge span {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.apie-badge b {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ---------- Mūsų požiūris ---------- */
+
+.apie-approach {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 3.4vw, 48px);
+}
+
+.apie-approach__head {
+  margin-bottom: 0;
+}
+
+.apie-quote {
+  max-width: 1080px;
+  font-size: clamp(26px, 3.3vw, 48px);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.apie-quote span {
+  color: #c6f72d;
+}
+
+.apie-cols3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px clamp(24px, 3vw, 48px);
+  margin-top: clamp(8px, 2vw, 24px);
+}
+
+.apie-cols3 p {
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,.18);
+  color: #b4bdc9;
+}
+
+/* ---------- Kaip treniruojame ---------- */
+
+.apie-method {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-bottom: clamp(48px, 6vw, 80px);
+}
+
+.apie-method__photo {
+  position: relative;
+  min-height: 460px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #0b1725;
+}
+
+.apie-method__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+}
+
+.apie-method__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.apie-method__note {
+  padding: 28px;
+  border-radius: 28px;
+  background: #ffffff;
+  color: #485261;
+}
+
+.apie-method__key {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: .5em;
+  padding: clamp(28px, 3.4vw, 44px);
+  border-radius: 28px;
+  background: #0b1725;
+  color: #ffffff;
+  font-size: clamp(21px, 2vw, 28px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.apie-method__key span {
+  color: #c6f72d;
+}
+
+/* ---------- DYB vertybės ---------- */
+
+.apie-values {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4vw, 56px);
+}
+
+.apie-values__eyebrow {
+  margin: 0;
+}
+
+.apie-values__title {
+  max-width: 1200px;
+  font-size: clamp(38px, 6vw, 96px);
+  font-weight: 600;
+}
+
+.apie-values__title span {
+  color: #c6f72d;
+}
+
+.apie-values__text {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px clamp(32px, 4vw, 64px);
+  max-width: 920px;
+  margin-left: auto;
+  font-size: clamp(17px, 1.3vw, 19px);
+  color: #b4bdc9;
+}
+
+/* ---------- Trenerių komanda (šviesus fonas) ---------- */
+
+.apie-team .treniruotes-4 {
+  margin-bottom: -4px;
+}
+
+.apie-team .treneriai-9 {
+  color: #ffffff;
+}
+
+.apie-team .treneriai-15 {
+  color: #1769c7;
+}
+
+.apie-team .treneriai-16 {
+  color: #485261;
+}
+
+.apie-team .treneriai-17 {
+  color: #0b1725;
+}
+
+/* ---------- Planšetė ---------- */
+
+@media (max-width: 960px) {
+  .apie-story, .apie-method {
+    grid-template-columns: 1fr;
+  }
+  .apie-story__media {
+    max-width: 560px;
+  }
+  .apie-badge {
+    left: auto;
+    right: 20px;
+    bottom: 20px;
+    box-shadow: none;
+  }
+  .apie-cols3 {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .apie-method__photo {
+    min-height: 360px;
+  }
+}
+
+/* ---------- Telefonas ---------- */
+
+@media (max-width: 760px) {
+  .apie-callout {
+    padding: 22px;
+  }
+  .apie-badge {
+    width: 112px;
+    height: 112px;
+    right: 14px;
+    bottom: 14px;
+  }
+  .apie-badge span {
+    font-size: 11px;
+  }
+  .apie-badge b {
+    font-size: 30px;
+  }
+  .apie-method__photo {
+    min-height: 260px;
+  }
+  .apie-method__note {
+    padding: 22px;
+  }
+  .apie-values__text {
+    grid-template-columns: 1fr;
+  }
+}

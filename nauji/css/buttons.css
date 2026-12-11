@@ -1,0 +1,176 @@
+/* DYB Training – mygtukų užvedimo (hover) efektai ir kiti užsakovo komponentų patobulinimai
+   Kraunamas visuose puslapiuose (ir užsakovo pradžios puslapyje) po css/style.css (ir pages.css).
+   Užsakovo a:hover { opacity: .78 } mygtukus tik „nublukina“ – tamsiame fone atrodo, kad jie patamsėja.
+   Mygtukams vietoj to: spalvų sukeitimas ir 45° pasisukusi rodyklė. Tekstinėms nuorodoms (meniu, poraštė)
+   paliekamas užsakovo efektas. */
+
+/* ---------- Permatomumo nebelieka ---------- */
+
+.hero-26:hover, .hero-28:hover, .hero-12:hover, .pg-btn:hover, .stovyklos-14:hover, .stovyklos-18:hover,
+.treneriai-18:hover, .pg-cta__link:hover, .pg-cta__phone:hover, .pg-loc:hover, .ind-dish:hover,
+.footer-6:hover, .footer-14:hover, .pg-form__phone:hover, a.card:hover, .stovyklos-6 a:hover {
+  opacity: 1;
+}
+
+/* ---------- Sklandūs perėjimai ---------- */
+
+.hero-26, .hero-28, .hero-12, .pg-btn, .stovyklos-14, .treneriai-18, .pg-cta__link, .pg-cta__phone,
+.pg-loc, .ind-dish, .footer-6, .footer-14, .stovyklos-18 {
+  transition: background-color .3s, color .3s, border-color .3s;
+}
+
+.hero-27, .pg-btn__icon, .stovyklos-15, .treneriai-19, .pg-cta__link-icon, .treniruotes-12,
+.footer-6 svg, .stovyklos-18 svg, .pg-form__phone-icon {
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), background-color .3s, color .3s;
+}
+
+/* ---------- Baltas mygtukas su žalia rodykle → žalias su tamsia ---------- */
+
+.hero-26:hover {
+  background: #c6f72d;
+}
+
+.hero-26:hover .hero-27 {
+  background: #0b1725;
+  color: #c6f72d;
+  transform: rotate(45deg);
+}
+
+/* ---------- Tamsus mygtukas → žalias (žaliame kvietimo bloke – baltas) ---------- */
+
+.pg-btn:hover {
+  background: #c6f72d;
+  color: #0b1725;
+}
+
+.pg-btn:hover .pg-btn__icon {
+  background: #0b1725;
+  color: #c6f72d;
+  transform: rotate(45deg);
+}
+
+.pg-cta .pg-btn:hover {
+  background: #ffffff;
+}
+
+/* ---------- Žali mygtukai → balti ---------- */
+
+.hero-12:hover, .stovyklos-14:hover {
+  background: #ffffff;
+}
+
+.stovyklos-14:hover .stovyklos-15 {
+  transform: rotate(45deg);
+}
+
+/* ---------- Kontūriniai mygtukai tamsiame fone → balti ---------- */
+
+.hero-28:hover, .treneriai-18:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #0b1725;
+}
+
+.treneriai-18:hover .treneriai-19 {
+  background: #c6f72d;
+  transform: rotate(45deg);
+}
+
+/* ---------- Kontūriniai mygtukai žaliame fone → tamsūs ---------- */
+
+.pg-cta__link:hover, .pg-cta__phone:hover {
+  background: #0b1725;
+  border-color: #0b1725;
+  color: #ffffff;
+}
+
+.pg-cta__link:hover .pg-cta__link-icon {
+  background: #c6f72d;
+  color: #0b1725;
+  transform: rotate(45deg);
+}
+
+/* ---------- Pabrauktos žalios nuorodos („Registracija“, „Visos stovyklos“) – pasisuka rodyklė ---------- */
+
+.footer-6:hover svg, .stovyklos-18:hover svg {
+  transform: rotate(45deg);
+}
+
+/* ---------- Kortelės-nuorodos: pasisuka rodyklė ---------- */
+
+a.treniruotes-8:hover .treniruotes-12 {
+  transform: rotate(45deg);
+}
+
+/* ---------- Kiti ---------- */
+
+.pg-loc:hover {
+  border-color: rgba(198,247,45,.7);
+}
+
+.ind-dish:hover {
+  background: #12243a;
+}
+
+.footer-14:hover {
+  background: #c6f72d;
+  border-color: #c6f72d;
+  color: #0b1725;
+}
+
+.pg-form__phone:hover .pg-form__phone-icon {
+  transform: scale(1.08);
+}
+
+/* ---------- Stovyklų eilutės („Artimiausios stovyklos“ – pradžios ir stovyklų puslapiuose) ----------
+   Paspaudžiama visa eilutė: mygtuko nuoroda ištempta per visą kortelę; užvedus bet kur – mygtukas reaguoja. */
+
+.stovyklos-6 {
+  position: relative;
+  cursor: pointer;
+  transition: border-color .35s, background-color .35s;
+}
+
+.stovyklos-6 .stovyklos-14::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+}
+
+.stovyklos-6:hover {
+  border-color: rgba(198,247,45,.55);
+  background-color: #12243a;
+}
+
+.stovyklos-6:hover .stovyklos-14 {
+  background: #ffffff;
+}
+
+.stovyklos-6:hover .stovyklos-15 {
+  transform: rotate(45deg);
+}
+
+.stovyklos-6:has(.stovyklos-14:focus-visible) {
+  outline: 3px solid #c6f72d;
+  outline-offset: 3px;
+}
+
+/* ---------- Treniruočių kortelės („Pasirink savo treniruotę“ – pradžios ir treniruočių puslapiuose) ----------
+   Užvedus nuotrauka vos vos patamsėja ir susilieja, kad tekstas išsiskirtų (priartėjimas – užsakovo). */
+
+a.treniruotes-8 > img {
+  transition: transform .7s cubic-bezier(.2,.7,.2,1), filter .5s ease;
+}
+
+a.treniruotes-8:hover > img {
+  filter: brightness(.8) blur(1px);
+}
+
+/* ---------- Treniruočių kortelių tekstai be rezervuotų aukščių (pradžios puslapis) ----------
+   Užsakovo min-height (2.04em / 3.1em / 9.3em) vienos eilutės paantraštei palikdavo tuščią eilutę
+   („Individualios treniruotės“). Tekstų blokas ir taip prisiglaudžia prie kortelės apačios. */
+
+#treniruotes .card h3, #treniruotes .card h3+span, #treniruotes .card h3+span+span {
+  min-height: 0;
+}

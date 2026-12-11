@@ -1,0 +1,1247 @@
+/* DYB Training – pradžios puslapis
+   Šriftai: Loos Extended (antraštės) ir Gilroy (tekstas); kol jų failų nėra, rodomi Archivo ir Plus Jakarta Sans. */
+
+/* ---------- Pagrindas ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0b1725;
+  color: #0b1725;
+  font-family: "Gilroy","Plus Jakarta Sans",system-ui,sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.h {
+  font-family: "Loos Extended",Archivo,system-ui,sans-serif;
+  font-stretch: 118%;
+  margin: 0;
+  line-height: 1.02;
+  letter-spacing: -.02em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity .25s;
+}
+
+a:hover {
+  opacity: .78;
+}
+
+p {
+  margin: 0;
+}
+
+.nl:hover {
+  background: rgba(255,255,255,.16);
+  opacity: 1;
+}
+
+#treniruotes .card h3 {
+  min-height: 2.04em;
+}
+
+#treniruotes .card h3+span {
+  min-height: 3.1em;
+}
+
+#treniruotes .card h3+span+span {
+  min-height: 9.3em;
+}
+
+#kodel span+h3 {
+  min-height: 2.3em;
+}
+
+.pt {
+  transition: background .35s,color .35s,transform .35s;
+}
+
+.pt:hover {
+  background: #0b1725!important;
+  color: #fff;
+  transform: translateY(-6px);
+}
+
+.pt:hover>span {
+  color: #c6f72d!important;
+}
+
+.pt:hover>p {
+  color: #b4bdc9!important;
+}
+
+.card img {
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+@keyframes mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.mm {
+  display: none;
+}
+
+.mm summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ---------- Puslapio pagrindas ---------- */
+
+.page-1 {
+  width: 100%;
+  overflow: hidden;
+  background: #0b1725 linear-gradient(90deg, rgba(255,255,255,.045) 1px, rgba(255,255,255,0) 1px) 0 0 / calc(100% / 6) 100%;
+}
+
+/* ---------- Hero ir meniu ---------- */
+
+.hero-1 {
+  padding: 12px;
+}
+
+.hero-2 {
+  position: relative;
+  border-radius: 32px;
+  overflow: hidden;
+  min-height: 860px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  padding: clamp(16px, 2.4vw, 32px);
+  color: #ffffff;
+  background: #0f1e30;
+}
+
+.hero-3 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  transform: scale(1.32);
+  transform-origin: 0% 16%;
+  filter: grayscale(1) contrast(1.05);
+}
+
+.hero-4 {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(20,21,23,.62) 0%, rgba(20,21,23,.18) 46%, rgba(20,21,23,0) 70%), linear-gradient(180deg, rgba(20,21,23,.6) 0%, rgba(20,21,23,.12) 30%, rgba(20,21,23,.3) 62%, rgba(20,21,23,.92) 100%);
+}
+
+.hero-5 {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 8px 8px 8px 26px;
+  border-radius: 36px;
+  background: rgba(20,21,23,.42);
+  border: 1px solid rgba(255,255,255,.14);
+  backdrop-filter: blur(22px);
+}
+
+.hero-6 {
+  display: flex;
+}
+
+.hero-7 {
+  height: 38px;
+  width: auto;
+}
+
+.hero-8 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.hero-9 {
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  min-height: 44px;
+  border-radius: 999px;
+}
+
+.hero-10 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-11 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  min-height: 48px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.hero-12 {
+  display: flex;
+  align-items: center;
+  padding: 0 26px;
+  min-height: 48px;
+  border-radius: 999px;
+  background: #c6f72d;
+  color: #0b1725;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.hero-13 {
+  list-style: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.28);
+  cursor: pointer;
+}
+
+.hero-14 {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  border-radius: 24px;
+  background: rgba(20,21,23,.96);
+  border: 1px solid rgba(255,255,255,.14);
+}
+
+.hero-15 {
+  padding: 14px 18px;
+  border-radius: 16px;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.hero-16 {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hero-17 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #c6f72d;
+}
+
+.hero-18 {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(54px, 9.6vw, 148px);
+  font-weight: 500;
+  line-height: .9;
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+  margin-left: -.065em;
+}
+
+.hero-19 {
+  padding-left: 1.6em;
+}
+
+.hero-20 {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 32px 56px;
+}
+
+.hero-21 {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 10px 28px;
+  border-radius: 24px;
+  background: rgba(20,21,23,.5);
+  border: 1px solid rgba(255,255,255,.18);
+  backdrop-filter: blur(18px);
+}
+
+.hero-22 {
+  font-size: 46px;
+  font-weight: 700;
+  color: #c6f72d;
+}
+
+.hero-23 {
+  font-size: 13px;
+  color: #ffffff;
+}
+
+.hero-24 {
+  flex: 1 1 320px;
+  max-width: 460px;
+  font-size: 16px;
+  color: rgba(255,255,255,.86);
+}
+
+.hero-25 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: center;
+  gap: 20px;
+}
+
+.hero-26 {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 10px 10px 10px 30px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0b1725;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.hero-27 {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #c6f72d;
+  display: grid;
+  place-items: center;
+}
+
+.hero-28 {
+  display: flex;
+  align-items: center;
+  padding: 10px 30px;
+  min-height: 84px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.4);
+  background: rgba(255,255,255,.06);
+  backdrop-filter: blur(14px);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* ---------- Bėganti eilutė ---------- */
+
+.ticker-1 {
+  overflow: hidden;
+  margin: 0 12px 12px;
+  padding: 13px 0;
+  border-radius: 999px;
+  background: #c6f72d;
+  color: #0b1725;
+}
+
+.ticker-2 {
+  display: flex;
+  width: max-content;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: mq 44s linear infinite;
+}
+
+.ticker-3 {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+}
+
+/* ---------- Treniruotės ---------- */
+
+.treniruotes-1 {
+  margin: 0 12px;
+  border-radius: 32px;
+  background: #f2f3f5;
+  padding: clamp(40px, 6vw, 88px) clamp(16px, 3vw, 44px);
+}
+
+.treniruotes-2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 44px;
+}
+
+.treniruotes-3 {
+  flex: 1 1 420px;
+}
+
+.treniruotes-4 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #1769c7;
+  margin-bottom: 14px;
+}
+
+.treniruotes-5 {
+  font-size: clamp(34px, 4.6vw, 68px);
+  font-weight: 600;
+}
+
+.treniruotes-6 {
+  flex: 1 1 360px;
+  max-width: 480px;
+  color: #485261;
+}
+
+.treniruotes-7 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.treniruotes-8 {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 520px;
+  padding: 24px;
+  border-radius: 28px;
+  overflow: hidden;
+  color: #ffffff;
+  background: #0b1725;
+}
+
+.treniruotes-9 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.treniruotes-10 {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11,23,37,.35), rgba(11,23,37,.1) 35%, rgba(11,23,37,.95) 82%);
+}
+
+.treniruotes-11 {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.treniruotes-12 {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #c6f72d;
+  color: #0b1725;
+  display: grid;
+  place-items: center;
+}
+
+.treniruotes-13 {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.treniruotes-14 {
+  font-size: 27px;
+  font-weight: 600;
+}
+
+.treniruotes-15 {
+  font-weight: 600;
+  color: #c6f72d;
+  font-size: 15px;
+}
+
+.treniruotes-16 {
+  font-size: 14px;
+  color: rgba(255,255,255,.84);
+}
+
+.treniruotes-17 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 30% 50%;
+}
+
+.treniruotes-18 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 50%;
+}
+
+.treniruotes-19 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 35% 50%;
+}
+
+/* ---------- Artimiausios stovyklos ---------- */
+
+.stovyklos-1 {
+  padding: clamp(48px, 7vw, 104px) clamp(16px, 4vw, 56px);
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.stovyklos-2 {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: -10%;
+  translate: 0 -50%;
+  width: min(1700px, 220vw);
+  max-width: none;
+  height: auto;
+  opacity: .05;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.stovyklos-3 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #c6f72d;
+  margin-bottom: 14px;
+}
+
+.stovyklos-4 {
+  flex: 1 1 360px;
+  max-width: 480px;
+  color: #b4bdc9;
+}
+
+.stovyklos-5 {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stovyklos-6 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 32px;
+  padding: 20px 20px 20px 28px;
+  border-radius: 28px;
+  background: #0f1e30;
+  border: 1px solid rgba(255,255,255,.1);
+}
+
+.stovyklos-7 {
+  flex: 0 1 350px;
+}
+
+.stovyklos-8 {
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 600;
+}
+
+.stovyklos-9 {
+  color: #b4bdc9;
+  font-size: 15px;
+}
+
+.stovyklos-10 {
+  flex: 1 1 200px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stovyklos-11 {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.22);
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.stovyklos-12 {
+  flex: 0 0 200px;
+  height: 112px;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.stovyklos-13 {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stovyklos-14 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 7px 7px 22px;
+  border-radius: 999px;
+  background: #c6f72d;
+  color: #0b1725;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.stovyklos-15 {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #0b1725;
+  color: #c6f72d;
+  display: grid;
+  place-items: center;
+}
+
+.stovyklos-16 {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.stovyklos-17 {
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,.18);
+}
+
+.stovyklos-18 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #c6f72d;
+  border-bottom: 2px solid #c6f72d;
+}
+
+/* ---------- Kodėl DYB ---------- */
+
+.kodel-1 {
+  margin: 0 12px;
+  border-radius: 32px;
+  background: #f2f3f5;
+  padding: clamp(40px, 6vw, 88px) clamp(16px, 3vw, 44px);
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.kodel-2 {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.kodel-3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.kodel-4 {
+  flex: 1 1 360px;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kodel-5 {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.kodel-6 {
+  color: #485261;
+}
+
+.kodel-7 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.kodel-8 {
+  padding: 28px;
+  border-radius: 28px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kodel-9 {
+  font-size: 44px;
+  font-weight: 600;
+  color: #1769c7;
+}
+
+.kodel-10 {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.kodel-11 {
+  font-size: 15px;
+  color: #485261;
+}
+
+/* ---------- Treneriai ---------- */
+
+.treneriai-1 {
+  padding: clamp(48px, 7vw, 104px) clamp(16px, 4vw, 56px);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.treneriai-2 {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: -14%;
+  translate: 0 -50%;
+  width: min(1700px, 220vw);
+  max-width: none;
+  height: auto;
+  opacity: .05;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.treneriai-3 {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.treneriai-4 {
+  font-size: 24px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.treneriai-5 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 56px;
+  align-items: center;
+}
+
+.treneriai-6 {
+  flex: 3 1 520px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.treneriai-7 {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #0f1e30;
+}
+
+.treneriai-8 {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11,23,37,0) 55%, rgba(11,23,37,.9));
+}
+
+.treneriai-9 {
+  position: absolute;
+  left: 24px;
+  bottom: 22px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.treneriai-10 {
+  font-size: clamp(18px, 2vw, 28px);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.treneriai-11 {
+  font-size: 13px;
+  color: rgba(255,255,255,.82);
+}
+
+.treneriai-12 {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11,23,37,0) 50%, rgba(11,23,37,.92));
+}
+
+.treneriai-13 {
+  flex: 2 1 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.treneriai-14 {
+  font-size: clamp(34px, 4.2vw, 60px);
+  font-weight: 600;
+}
+
+.treneriai-15 {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #c6f72d;
+}
+
+.treneriai-16 {
+  color: #b4bdc9;
+}
+
+.treneriai-17 {
+  color: #ffffff;
+}
+
+.treneriai-18 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+  padding: 7px 7px 7px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.4);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.treneriai-19 {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0b1725;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Atsiliepimai ---------- */
+
+.atsiliepimai-1 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.atsiliepimai-2 {
+  flex: 2 1 480px;
+  margin: 0;
+  padding: clamp(28px, 3.4vw, 48px);
+  border-radius: 28px;
+  background: #0b1725;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: 380px;
+}
+
+.atsiliepimai-3 {
+  font-size: 96px;
+  line-height: .7;
+  color: #c6f72d;
+}
+
+.atsiliepimai-4 {
+  margin: 0;
+  font-size: clamp(22px, 2.5vw, 34px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+}
+
+.atsiliepimai-5 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.atsiliepimai-6 {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #c6f72d;
+  color: #0b1725;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.atsiliepimai-7 {
+  display: block;
+  font-weight: 700;
+}
+
+.atsiliepimai-8 {
+  font-size: 14px;
+  color: #b4bdc9;
+}
+
+.atsiliepimai-9 {
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.atsiliepimai-10 {
+  flex: 1;
+  margin: 0;
+  padding: 28px;
+  border-radius: 28px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.atsiliepimai-11 {
+  margin: 0;
+  font-size: 17px;
+  color: #0b1725;
+}
+
+.atsiliepimai-12 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.atsiliepimai-13 {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #0b1725;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.atsiliepimai-14 {
+  display: block;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.atsiliepimai-15 {
+  font-size: 13px;
+  color: #485261;
+}
+
+/* ---------- Poraštė ---------- */
+
+.footer-1 {
+  padding: clamp(48px, 7vw, 104px) clamp(16px, 4vw, 56px) 32px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.footer-2 {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: -12%;
+  translate: 0 -50%;
+  width: min(1700px, 220vw);
+  max-width: none;
+  height: auto;
+  opacity: .05;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.footer-3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.footer-4 {
+  flex: 1 1 520px;
+  font-size: clamp(40px, 6.4vw, 100px);
+  font-weight: 600;
+}
+
+.footer-5 {
+  color: #c6f72d;
+}
+
+.footer-6 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+  font-size: clamp(20px, 2.2vw, 30px);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #c6f72d;
+  border-bottom: 2px solid #c6f72d;
+}
+
+.footer-7 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 56px;
+  padding-top: 44px;
+  border-top: 1px solid rgba(255,255,255,.18);
+}
+
+.footer-8 {
+  flex: 1 1 220px;
+}
+
+.footer-9 {
+  width: 170px;
+  height: auto;
+}
+
+.footer-10 {
+  flex: 3 1 560px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 32px;
+  font-size: 15px;
+}
+
+.footer-11 {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-12 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #c6f72d;
+  margin-bottom: 6px;
+}
+
+.footer-13 {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.footer-14 {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.3);
+  display: grid;
+  place-items: center;
+}
+
+.footer-15 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  font-size: 13px;
+  color: #b4bdc9;
+}
+
+.footer-16 {
+  margin-left: auto;
+}
+
+/* ---------- Būsenos ir telefono plotis ---------- */
+
+@media (max-width:760px) {
+  header {
+    padding: 8px 8px 8px 18px!important;
+    flex-wrap: nowrap!important;
+  }
+  header nav {
+    display: none!important;
+  }
+  header a[href^="tel"] {
+    font-size: 0!important;
+    gap: 0!important;
+    padding: 0 10px!important;
+  }
+  header a[href="#treniruotes"] {
+    padding: 0 18px!important;
+  }
+  .mm {
+    display: block;
+  }
+  div:has(>#top) {
+    min-height: 720px!important;
+    gap: 28px!important;
+  }
+  div:has(>#top)>img {
+    transform: none!important;
+    object-position: 60% 30%!important;
+  }
+  #top+div {
+    gap: 20px!important;
+  }
+  #top+div>div:first-child {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px!important;
+    padding: 16px 18px!important;
+  }
+  #top+div>div:first-child p.h {
+    font-size: 29px!important;
+    white-space: nowrap;
+  }
+  #top+div>div:last-child {
+    width: 100%;
+    gap: 10px!important;
+    flex-wrap: nowrap!important;
+  }
+  #top+div>div:last-child>a {
+    flex: 1;
+    justify-content: space-between;
+    min-height: 64px!important;
+    padding: 8px 8px 8px 20px!important;
+    gap: 10px!important;
+    font-size: 13px!important;
+  }
+  #top+div>div:last-child>a:last-child {
+    justify-content: center;
+    padding: 8px 16px!important;
+  }
+  #top+div>div:last-child>a>span {
+    width: 48px!important;
+    height: 48px!important;
+  }
+  #treniruotes .card {
+    min-height: 430px!important;
+  }
+  #treniruotes .card h3, #treniruotes .card h3+span, #treniruotes .card h3+span+span, #kodel span+h3 {
+    min-height: 0;
+  }
+  #stovyklos .card {
+    padding: 14px 14px 18px!important;
+    gap: 14px!important;
+  }
+  #stovyklos .card>span {
+    flex: 1 1 100%!important;
+  }
+  #stovyklos .card>span:has(>img) {
+    height: 170px!important;
+    order: -1;
+  }
+  #stovyklos .card>a {
+    width: 100%;
+    justify-content: space-between;
+  }
+  #treneriai div:has(>.card) {
+    grid-template-columns: 1fr!important;
+  }
+  #treneriai .card {
+    aspect-ratio: 1/1!important;
+  }
+  #treneriai .card>img {
+    object-position: 50% 15%;
+  }
+  #treneriai .card .h {
+    font-size: 24px!important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-2 {
+    animation: none;
+  }
+}

@@ -1,0 +1,1423 @@
+/* DYB Training – bendri vidinių puslapių blokai
+   Kraunamas po css/style.css (užsakovo pradžios puslapio stilius) ir prieš konkretaus puslapio CSS.
+   Čia: aktyvus meniu punktas, vidinio puslapio hero, kelias (breadcrumbs), tamsus mygtukas,
+   antraštė su linija ir atsiradimas slenkant (js/reveal.js). */
+
+/* ---------- Tekstas, kurio dar nepateikė klientas: [laužtiniuose skliaustuose] ---------- */
+
+.ph {
+  color: #8a94a3;
+}
+
+/* ---------- Meniu: aktyvus puslapis ---------- */
+
+.is-active {
+  background: rgba(255,255,255,.16);
+}
+
+/* ---------- Vidinio puslapio hero ---------- */
+
+.pg-hero {
+  min-height: clamp(660px, 88vh, 820px);
+}
+
+/* pradžios puslapio nuotraukai skirtas priartinimas čia nereikalingas */
+.pg-hero .hero-3 {
+  transform: none;
+  object-position: 50% 42%;
+}
+
+/* vidinių puslapių nuotraukos margesnės nei pradžios puslapio, todėl tamsinamos stipriau */
+.pg-hero .hero-4 {
+  background: linear-gradient(90deg, rgba(20,21,23,.72) 0%, rgba(20,21,23,.34) 50%, rgba(20,21,23,.12) 76%), linear-gradient(180deg, rgba(20,21,23,.62) 0%, rgba(20,21,23,.2) 30%, rgba(20,21,23,.42) 60%, rgba(20,21,23,.94) 100%);
+}
+
+.pg-hero__head {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pg-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #c6f72d;
+}
+
+.pg-crumbs a {
+  color: rgba(255,255,255,.72);
+}
+
+.pg-hero__foot {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 56px;
+}
+
+.pg-hero__lead {
+  flex: 0 1 560px;
+  padding: 26px 30px;
+  border-radius: 24px;
+  background: rgba(20,21,23,.5);
+  border: 1px solid rgba(255,255,255,.18);
+  backdrop-filter: blur(18px);
+  font-size: clamp(22px, 2.3vw, 32px);
+  font-weight: 600;
+  line-height: 1.12;
+  color: #c6f72d;
+}
+
+.pg-hero__text {
+  flex: 1 1 320px;
+  max-width: 470px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 16px;
+  color: rgba(255,255,255,.86);
+}
+
+/* ---------- Hero su faktais ir vieta (grupinės, individualios, Dr. Dish) ---------- */
+
+.pg-hero--facts {
+  min-height: min(100svh - 24px, 900px);
+}
+
+.pg-hero--facts .hero-18 {
+  font-size: clamp(44px, 6vw, 92px);
+  line-height: 1;
+}
+
+.pg-hero__cols {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 600px);
+  gap: 24px clamp(32px, 5vw, 72px);
+  align-items: end;
+}
+
+.pg-hero__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  max-width: 500px;
+}
+
+.pg-hero__intro p {
+  font-size: clamp(16px, 1.25vw, 18px);
+  color: rgba(255,255,255,.88);
+}
+
+.pg-hero__side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pg-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border-radius: 24px;
+  background: rgba(20,21,23,.5);
+  border: 1px solid rgba(255,255,255,.18);
+  backdrop-filter: blur(18px);
+  overflow: hidden;
+}
+
+/* reikšmė viršuje, paaiškinimas po ja (dt eina pirmas dėl prieinamumo) */
+.pg-facts > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 18px 24px;
+}
+
+.pg-facts > div:nth-child(even) {
+  border-left: 1px solid rgba(255,255,255,.14);
+}
+
+.pg-facts > div:nth-child(n+3) {
+  border-top: 1px solid rgba(255,255,255,.14);
+}
+
+/* trys faktai vienoje eilėje (stovyklos) */
+.pg-facts--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pg-facts--3 > div:nth-child(n) {
+  border-top: 0;
+  border-left: 1px solid rgba(255,255,255,.14);
+}
+
+.pg-facts--3 > div:first-child {
+  border-left: 0;
+}
+
+.pg-facts dt {
+  font-size: 13px;
+  color: rgba(255,255,255,.78);
+}
+
+.pg-facts dd {
+  margin: 0;
+  font-size: clamp(20px, 1.75vw, 26px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #c6f72d;
+}
+
+.pg-loc {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 24px 8px 8px;
+  border-radius: 999px;
+  background: rgba(20,21,23,.5);
+  border: 1px solid rgba(255,255,255,.18);
+  backdrop-filter: blur(18px);
+}
+
+.pg-loc__icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #c6f72d;
+  color: #0b1725;
+  display: grid;
+  place-items: center;
+}
+
+.pg-loc__text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  font-size: 15px;
+}
+
+.pg-loc__text span {
+  color: rgba(255,255,255,.78);
+  font-size: 14px;
+}
+
+/* ---------- Sekcijos antraštė su įžanga dešinėje ---------- */
+
+.pg-intro {
+  flex: 0 1 480px;
+  color: #485261;
+}
+
+.stovyklos-1 .pg-intro {
+  color: #b4bdc9;
+}
+
+/* ---------- Tekstas + nuotrauka (arba schema) ---------- */
+
+.pg-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  gap: clamp(32px, 5vw, 88px);
+  align-items: center;
+}
+
+.pg-split--rev {
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+}
+
+.pg-split--rev .pg-split__media {
+  order: -1;
+}
+
+.pg-split__text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: #485261;
+}
+
+.pg-split__text .treniruotes-5 {
+  margin-bottom: 14px;
+  color: #0b1725;
+}
+
+.pg-lead {
+  font-size: clamp(19px, 1.55vw, 22px);
+  font-weight: 500;
+  line-height: 1.45;
+  color: #0b1725;
+}
+
+.pg-split__accent {
+  margin-top: 10px;
+  padding: 26px 28px;
+  border-radius: 28px;
+  background: #ffffff;
+  color: #0b1725;
+  font-family: "Loos Extended",Archivo,system-ui,sans-serif;
+  font-stretch: 118%;
+  font-size: clamp(18px, 1.5vw, 21px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.pg-split__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #0b1725;
+}
+
+.pg-split__media > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 30% 50%;
+}
+
+/* ---------- Kortelės su ikona (šviesiame arba tamsiame fone) ---------- */
+
+.pg-tiles {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pg-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  border-radius: 28px;
+  background: #ffffff;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s, background .35s, color .35s;
+}
+
+/* šviesiame fone užvedus kortelė tampa tamsi, kaip pradžios puslapio .pt kortelės */
+.pg-tile:hover {
+  background: #0b1725;
+  color: #ffffff;
+}
+
+.pg-tile:hover .pg-tile__text {
+  color: #b4bdc9;
+}
+
+.stovyklos-1 .pg-tile {
+  background: #0f1e30;
+  border: 1px solid rgba(255,255,255,.1);
+}
+
+.stovyklos-1 .pg-tile:hover {
+  background: #0f1e30;
+  border-color: rgba(198,247,45,.55);
+}
+
+.rv-on .pg-tile.rv.is-in:hover {
+  transform: translateY(-6px);
+}
+
+.pg-tile__icon {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  background: #c6f72d;
+  color: #0b1725;
+  display: grid;
+  place-items: center;
+}
+
+.pg-tile__title {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.pg-tile__text {
+  font-size: 15px;
+  color: #485261;
+}
+
+.stovyklos-1 .pg-tile__text {
+  color: #b4bdc9;
+}
+
+/* Mygtukų užvedimo efektai – css/buttons.css (bendri ir pradžios puslapiui) */
+
+/* ---------- Antraštė su linija (pvz. „Principai“) ---------- */
+
+.pg-label {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.pg-label__line {
+  flex: 1;
+  height: 1px;
+  background: rgba(11,23,37,.16);
+}
+
+/* ---------- Tamsus mygtukas šviesiame fone ---------- */
+
+.pg-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+  padding: 7px 7px 7px 24px;
+  border-radius: 999px;
+  background: #0b1725;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pg-btn__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #c6f72d;
+  color: #0b1725;
+  display: grid;
+  place-items: center;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1);
+}
+
+.pg-btn:hover .pg-btn__icon {
+  transform: rotate(45deg);
+}
+
+/* mygtukų eilė po sekcijos turiniu (pvz. „Susisiekti dėl treniruotės“ po etapų) */
+.pg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- DUK (accordion, vienas atidarytas vienu metu: details name="duk") ---------- */
+
+.pg-faq__grid {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: 32px clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+
+.pg-faq__head {
+  position: sticky;
+  top: 32px;
+}
+
+.pg-faq__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pg-faq__item {
+  border-radius: 24px;
+  background: #ffffff;
+  transition: background .3s;
+}
+
+.pg-faq__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 22px 22px 28px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.pg-faq__q::-webkit-details-marker {
+  display: none;
+}
+
+.pg-faq__title {
+  font-size: clamp(17px, 1.4vw, 20px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* pliusas, kuris atidarius tampa minusu */
+.pg-faq__icon {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f2f3f5;
+  transition: background .3s, transform .3s;
+}
+
+.pg-faq__icon::before, .pg-faq__icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 2px;
+  margin: -1px 0 0 -7px;
+  background: #0b1725;
+  transition: transform .3s;
+}
+
+.pg-faq__icon::after {
+  transform: rotate(90deg);
+}
+
+.pg-faq__item[open] .pg-faq__icon {
+  background: #c6f72d;
+}
+
+.pg-faq__item[open] .pg-faq__icon::after {
+  transform: rotate(0deg);
+}
+
+.pg-faq__q:hover .pg-faq__icon {
+  background: #c6f72d;
+}
+
+.pg-faq__a {
+  padding: 0 84px 24px 28px;
+  color: #485261;
+}
+
+/* ---------- Kaip prisijungti: sunumeruoti etapai, sujungti linija ---------- */
+
+.pg-steps {
+  --gap: 28px;
+  display: grid;
+  grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+  gap: 32px var(--gap);
+  margin: 0 0 clamp(48px, 6vw, 80px);
+  padding: 0;
+  list-style: none;
+}
+
+.pg-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* linija nuo šio etapo apskritimo iki kito */
+.pg-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 31px;
+  left: 72px;
+  right: calc(var(--gap) * -1 + 8px);
+  height: 2px;
+  background: linear-gradient(90deg, #c6f72d, rgba(198,247,45,.3));
+}
+
+.pg-step__n {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  border: 2px solid #c6f72d;
+  color: #c6f72d;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.pg-step:first-child .pg-step__n {
+  background: #c6f72d;
+  color: #0b1725;
+}
+
+.pg-step__title {
+  font-size: clamp(19px, 1.6vw, 22px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.pg-step__text {
+  font-size: 15px;
+  color: #b4bdc9;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Užklausos forma ---------- */
+
+.pg-form {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: 32px clamp(32px, 5vw, 72px);
+  padding: clamp(24px, 4vw, 56px);
+  border-radius: 32px;
+  background: #ffffff;
+  color: #0b1725;
+  scroll-margin-top: 24px;
+}
+
+.pg-form__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.pg-form__info .treniruotes-4 {
+  margin: 0;
+}
+
+.pg-form__lead {
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.pg-form__text {
+  color: #485261;
+}
+
+/* „Arba skambink“ + numeris – formos kortelės apačioje */
+.pg-form__call {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.pg-form__call-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #1769c7;
+}
+
+.pg-form__phone {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: "Loos Extended",Archivo,system-ui,sans-serif;
+  font-stretch: 118%;
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 700;
+}
+
+.pg-form__phone-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #c6f72d;
+  display: grid;
+  place-items: center;
+}
+
+.pg-form__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #485261;
+}
+
+.pg-field--wide {
+  grid-column: 1 / -1;
+}
+
+.pg-field small {
+  font-size: 12px;
+  font-weight: 500;
+  color: #8a94a3;
+}
+
+.pg-field input, .pg-field textarea {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(11,23,37,.14);
+  background: #f2f3f5;
+  color: #0b1725;
+  font: 500 16px/1.4 "Gilroy","Plus Jakarta Sans",system-ui,sans-serif;
+  transition: border-color .2s, background .2s, box-shadow .2s;
+}
+
+.pg-field textarea {
+  min-height: 112px;
+  padding: 14px 18px;
+  resize: vertical;
+}
+
+.pg-field input:focus, .pg-field textarea:focus {
+  outline: none;
+  border-color: #1769c7;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(23,105,199,.15);
+}
+
+.pg-form__submit {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 4px;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ---------- Žalia kontaktų sekcija: tekstas ant žalio fono, laukai baltoje kortelėje ---------- */
+
+.pg-contact {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin: 0 12px 12px;
+  border-radius: 32px;
+  background: #c6f72d;
+  color: #0b1725;
+  padding: clamp(40px, 6vw, 88px) clamp(16px, 3vw, 44px);
+}
+
+.pg-contact__logo {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: -12%;
+  translate: 0 -50%;
+  width: min(1300px, 180vw);
+  max-width: none;
+  height: auto;
+  opacity: .07;
+  filter: brightness(0);
+  pointer-events: none;
+}
+
+.pg-contact .pg-form {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.pg-contact .pg-form__info .treniruotes-4,
+.pg-contact .pg-form__call-label {
+  color: #0b1725;
+}
+
+.pg-contact .pg-form__lead {
+  font-size: clamp(32px, 3.8vw, 56px);
+}
+
+.pg-contact .pg-form__text {
+  max-width: 460px;
+  font-size: clamp(16px, 1.25vw, 18px);
+  color: rgba(11,23,37,.78);
+}
+
+.pg-contact .pg-form__phone-icon {
+  background: #0b1725;
+  color: #c6f72d;
+}
+
+.pg-contact .pg-form__fields {
+  padding: clamp(22px, 3vw, 40px);
+  border-radius: 28px;
+  background: #ffffff;
+}
+
+/* ---------- Žalias kvietimo blokas (treniruotės, treneriai) ---------- */
+
+.pg-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin: 0 12px 12px;
+  border-radius: 32px;
+  background: #c6f72d;
+  color: #0b1725;
+  padding: clamp(40px, 6vw, 88px) clamp(16px, 3vw, 44px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px 56px;
+}
+
+.pg-cta__logo {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: -8%;
+  translate: 0 -50%;
+  width: min(1100px, 160vw);
+  max-width: none;
+  height: auto;
+  opacity: .07;
+  filter: brightness(0);
+  pointer-events: none;
+}
+
+.pg-cta__copy {
+  flex: 1 1 520px;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pg-cta__text {
+  max-width: 560px;
+  font-size: clamp(17px, 1.3vw, 19px);
+  color: rgba(11,23,37,.78);
+}
+
+.pg-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.pg-cta__actions .pg-btn {
+  margin: 0;
+  padding: 8px 8px 8px 28px;
+  font-size: 15px;
+}
+
+.pg-cta__actions .pg-btn__icon {
+  width: 48px;
+  height: 48px;
+}
+
+.pg-cta__phone {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  padding: 0 28px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(11,23,37,.4);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.pg-cta__link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 8px 8px 8px 28px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(11,23,37,.4);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.pg-cta__link-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #0b1725;
+  color: #c6f72d;
+  display: grid;
+  place-items: center;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1);
+}
+
+.pg-cta__link:hover .pg-cta__link-icon {
+  transform: rotate(45deg);
+}
+
+/* ---------- Registracijos būsena (stovyklų sąrašas, stovyklos hero) ---------- */
+
+.cmp-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cmp-status--open {
+  background: rgba(198,247,45,.14);
+  color: #c6f72d;
+}
+
+.cmp-status--open::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c6f72d;
+  box-shadow: 0 0 0 0 rgba(198,247,45,.6);
+  animation: cmp-pulse 2s infinite;
+}
+
+.cmp-status--soon {
+  background: rgba(255,255,255,.1);
+  color: #ffffff;
+}
+
+.cmp-status--full {
+  background: rgba(255,255,255,.05);
+  color: #8a94a3;
+}
+
+.cmp-status--ph {
+  border: 1.5px dashed rgba(255,255,255,.22);
+  color: #8a94a3;
+  font-weight: 600;
+}
+
+@keyframes cmp-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(198,247,45,.6); }
+  70%, 100% { box-shadow: 0 0 0 8px rgba(198,247,45,0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmp-status--open::before {
+    animation: none;
+  }
+}
+
+/* ---------- Hero: vienas sakinys stiklo bloke baltu tekstu ---------- */
+
+.pg-hero__lead--text {
+  font-family: "Gilroy","Plus Jakarta Sans",system-ui,sans-serif;
+  font-size: clamp(17px, 1.4vw, 20px);
+  font-weight: 500;
+  line-height: 1.5;
+  color: #ffffff;
+}
+
+/* ---------- Kortelė su ikona ir vienu sakiniu (be antraštės) ---------- */
+
+.pg-tile__lead {
+  font-size: clamp(17px, 1.35vw, 19px);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* ---------- Treneriai: kortelės (nuotrauka arba inicialai, kol nuotraukos nėra) ---------- */
+
+.pg-coaches {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pg-coach {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pg-coach__photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 14px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #0f1e30;
+}
+
+.pg-coach__photo > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 15%;
+}
+
+/* nuotraukos vietoje – inicialai ir vos matomas DYB ženklas */
+.pg-coach__ph {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  background: #0f1e30;
+  font-family: "Loos Extended",Archivo,system-ui,sans-serif;
+  font-stretch: 118%;
+  font-size: clamp(48px, 5vw, 88px);
+  font-weight: 700;
+  color: #c6f72d;
+  letter-spacing: .02em;
+}
+
+.pg-coach__ph::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("../img/logo-dyb.svg") no-repeat 50% 125% / 170% auto;
+  opacity: .05;
+}
+
+.treniruotes-1 .pg-coach__photo, .treniruotes-1 .pg-coach__ph {
+  background-color: #0b1725;
+}
+
+.pg-coach__name {
+  font-size: clamp(20px, 1.7vw, 24px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.pg-coach__role {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1769c7;
+}
+
+.stovyklos-1 .pg-coach__role {
+  color: #c6f72d;
+}
+
+.pg-coach__text {
+  font-size: 15px;
+  color: #485261;
+}
+
+.stovyklos-1 .pg-coach__text {
+  color: #b4bdc9;
+}
+
+/* ---------- Praktinė informacija: raktas – reikšmė ---------- */
+
+.pg-kv {
+  margin: 0;
+  border-radius: 28px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.pg-kv > div {
+  display: grid;
+  grid-template-columns: minmax(140px, .7fr) minmax(0, 1.3fr);
+  gap: 8px 24px;
+  padding: 22px 28px;
+}
+
+.pg-kv > div + div {
+  border-top: 1px solid rgba(11,23,37,.08);
+}
+
+.pg-kv dt {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #1769c7;
+  padding-top: 3px;
+}
+
+.pg-kv dd {
+  margin: 0;
+  font-size: clamp(16px, 1.3vw, 18px);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pg-kv dd small {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #485261;
+}
+
+.pg-kv a {
+  border-bottom: 1.5px solid #c6f72d;
+}
+
+/* ---------- Forma: pasirinkimas ir sutikimas ---------- */
+
+.pg-field select {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 44px 0 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(11,23,37,.14);
+  background: #f2f3f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%230b1725' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 18px center;
+  color: #0b1725;
+  font: 500 16px/1.4 "Gilroy","Plus Jakarta Sans",system-ui,sans-serif;
+  appearance: none;
+  cursor: pointer;
+}
+
+.pg-field select:focus {
+  outline: none;
+  border-color: #1769c7;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(23,105,199,.15);
+}
+
+.pg-consent {
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+  padding: 18px 20px;
+  border: 0;
+  border-radius: 16px;
+  background: #f2f3f5;
+}
+
+.pg-consent legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #485261;
+}
+
+.pg-consent p {
+  clear: both;
+  margin-bottom: 12px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.pg-consent__opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pg-consent label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px 10px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(11,23,37,.14);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pg-consent input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #0b1725;
+}
+
+.pg-consent label:has(input:checked) {
+  border-color: #0b1725;
+  box-shadow: inset 0 0 0 1px #0b1725;
+}
+
+/* ---------- Du šviesūs (ar šviesus ir žalias) blokai iš eilės – tarpas tarp jų ---------- */
+
+.treniruotes-1 + .treniruotes-1,
+.treniruotes-1 + .pg-contact,
+.treniruotes-1 + .pg-cta {
+  margin-top: 12px;
+}
+
+/* ---------- Atsiradimas slenkant (js/reveal.js) ---------- */
+
+.rv-on .rv {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+.rv-on .rv.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* .stg eilėje kiekvienas sekantis elementas atsiranda šiek tiek vėliau */
+.rv-on .stg > .rv:nth-child(2) {
+  transition-delay: .12s;
+}
+
+.rv-on .stg > .rv:nth-child(3) {
+  transition-delay: .24s;
+}
+
+.rv-on .stg > .rv:nth-child(4) {
+  transition-delay: .36s;
+}
+
+.rv-on .stg > .rv:nth-child(5) {
+  transition-delay: .48s;
+}
+
+.rv-on .stg > .rv:nth-child(6) {
+  transition-delay: .6s;
+}
+
+/* atsiradus (js prideda .rv-done) užvedimo efektai turi veikti iškart ir greitai, be atsiradimo vėlavimo */
+.rv-on .rv.rv-done, .rv-on .stg > .rv.rv-done {
+  transition: opacity .35s, transform .35s cubic-bezier(.2,.7,.2,1), background .35s, color .35s, border-color .35s;
+  transition-delay: 0s;
+}
+
+.rv-on .pt.rv.is-in:hover {
+  transform: translateY(-6px);
+}
+
+/* ---------- Planšetė ---------- */
+
+/* 4 etapai planšetėje – 2 × 2 (telefone jie jau vertikalūs, žr. žemiau) */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .pg-steps:not([style*="--n:3"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pg-steps:not([style*="--n:3"]) .pg-step:nth-child(2)::after {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .pg-hero__cols {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  .pg-hero__side {
+    max-width: 600px;
+  }
+  /* 4 kortelės planšetėje – 2 × 2; 3 kortelės lieka eilėje iki telefono */
+  .pg-tiles[style*="--n:4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .pg-split, .pg-split--rev {
+    grid-template-columns: 1fr;
+  }
+  .pg-split__media {
+    max-width: 560px;
+    aspect-ratio: 4 / 3;
+  }
+  /* vienoje kolonoje „Arba skambink“ perkeliamas po formos laukais */
+  .pg-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .pg-form__info {
+    display: contents;
+  }
+  .pg-form__fields {
+    margin: 12px 0;
+  }
+  .pg-form__call {
+    order: 2;
+    margin-top: 0;
+    padding-top: 0;
+  }
+  .pg-faq__grid {
+    grid-template-columns: 1fr;
+  }
+  .pg-faq__head {
+    position: static;
+  }
+}
+
+/* ---------- Telefonas ---------- */
+
+@media (max-width: 760px) {
+  /* etapai: vertikali seka, linija kairėje */
+  .pg-steps {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .pg-step {
+    padding-left: 76px;
+    min-height: 64px;
+  }
+  .pg-step__n {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 56px;
+    height: 56px;
+    margin: 0;
+    font-size: 18px;
+  }
+  .pg-step:nth-child(n)::after {
+    display: block;
+    top: 64px;
+    left: 27px;
+    right: auto;
+    bottom: -20px;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(180deg, #c6f72d, rgba(198,247,45,.3));
+  }
+  .pg-step:last-child::after {
+    display: none;
+  }
+  .pg-step__title {
+    padding-top: 14px;
+  }
+  .pg-form__fields {
+    grid-template-columns: 1fr;
+  }
+  .pg-form__submit {
+    justify-self: stretch;
+    justify-content: space-between;
+  }
+  .pg-faq__q {
+    padding: 18px 16px 18px 20px;
+  }
+  .pg-faq__a {
+    padding: 0 20px 20px;
+  }
+  /* užsakovo taisyklė taikoma tik href="#treniruotes", vidiniuose puslapiuose nuoroda kita */
+  header .hero-12 {
+    padding: 0 18px;
+  }
+  .pg-hero {
+    min-height: 640px;
+    gap: 28px;
+  }
+  .pg-hero .hero-3 {
+    object-position: 46% 40%;
+  }
+  /* antraštės ilgesnės už pradžios puslapio, todėl mažesnis šriftas ir įtraukimas */
+  .pg-hero .hero-18 {
+    font-size: 11.6vw;
+  }
+  .pg-hero .hero-19 {
+    padding-left: .5em;
+  }
+  .pg-hero__foot {
+    gap: 18px;
+  }
+  .pg-hero__lead {
+    flex-basis: 100%;
+    padding: 18px 20px;
+    font-size: 22px;
+  }
+  .pg-hero__text {
+    font-size: 15px;
+  }
+  /* hero su faktais */
+  .pg-hero--facts .hero-18 {
+    font-size: 9.4vw;
+  }
+  .pg-hero__intro {
+    gap: 18px;
+  }
+  .pg-hero__intro .hero-26, .pg-actions .hero-26 {
+    width: 100%;
+    justify-content: space-between;
+    padding: 8px 8px 8px 20px;
+    font-size: 13px;
+  }
+  .pg-hero__intro .hero-27, .pg-actions .hero-27 {
+    width: 48px;
+    height: 48px;
+  }
+  .pg-facts > div {
+    padding: 14px 16px;
+  }
+  .pg-facts dd {
+    font-size: 20px;
+  }
+  .pg-loc {
+    border-radius: 24px;
+    padding-right: 16px;
+  }
+  .pg-tiles, .pg-tiles[style*="--n:4"] {
+    grid-template-columns: 1fr;
+  }
+  .pg-tile {
+    padding: 22px;
+  }
+  .pg-contact .pg-form__fields {
+    padding: 20px;
+  }
+  .pg-cta__actions, .pg-cta__actions a {
+    width: 100%;
+  }
+  .pg-cta__actions .pg-btn, .pg-cta__link {
+    justify-content: space-between;
+  }
+  .pg-cta__phone {
+    justify-content: center;
+  }
+  .pg-coaches, .pg-coaches[style*="--n:4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+  .pg-coach__photo {
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+  .pg-coach__ph {
+    font-size: 44px;
+  }
+  .pg-kv > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 18px 20px;
+  }
+  .pg-hero__lead.pg-hero__lead--text {
+    font-size: 16px;
+  }
+  /* kortelė su vienu sakiniu – ikona šalia teksto */
+  .pg-tile:has(> .pg-tile__lead) {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px 16px 16px;
+  }
+  .pg-tile:has(> .pg-tile__lead) .pg-tile__icon {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    margin: 0;
+  }
+  .pg-tile__lead {
+    font-size: 16px;
+  }
+}

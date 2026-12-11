@@ -1,0 +1,478 @@
+/* DYB Training – „Stovyklos“ puslapis
+   Kraunamas po css/style.css ir css/pages.css; čia tik šio puslapio blokai.
+   Stovyklų eilutės – užsakovo pradžios puslapio komponentas (.stovyklos-6 …), čia tik papildymai. */
+
+/* ---------- Hero ---------- */
+
+.cmp-hero .hero-3 {
+  object-position: 50% 45%;
+}
+
+/* šviesi nuotrauka – tamsinama stipriau, kad baltas tekstas būtų įskaitomas */
+.cmp-hero .hero-4 {
+  background: linear-gradient(90deg, rgba(20,21,23,.82) 0%, rgba(20,21,23,.5) 50%, rgba(20,21,23,.3) 76%), linear-gradient(180deg, rgba(20,21,23,.7) 0%, rgba(20,21,23,.3) 30%, rgba(20,21,23,.5) 60%, rgba(20,21,23,.95) 100%);
+}
+
+/* trys faktai vienoje eilėje – platesnis blokas, kad „Iki 5 žaidėjų“ tilptų į vieną eilutę */
+.cmp-hero .pg-hero__cols {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 680px);
+}
+
+.cmp-hero .pg-facts dd {
+  font-size: clamp(20px, 1.6vw, 24px);
+}
+
+/* ---------- Artimiausios stovyklos ---------- */
+
+/* visa eilutė paspaudžiama – bendra taisyklė, žr. css/buttons.css (galioja ir pradžios puslapyje) */
+
+.cmp-list .stovyklos-7 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+/* registracijos būsena (.cmp-status) – bendra, žr. css/pages.css */
+
+/* kai stovyklų nėra */
+.cmp-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 28px;
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: 28px;
+  background: #0f1e30;
+  border: 1px dashed rgba(255,255,255,.2);
+}
+
+.cmp-empty[hidden] {
+  display: none;
+}
+
+.cmp-empty__icon {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #c6f72d;
+  color: #0b1725;
+  display: grid;
+  place-items: center;
+}
+
+.cmp-empty__text {
+  flex: 1 1 360px;
+  font-size: clamp(18px, 1.6vw, 22px);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.cmp-empty__links {
+  margin: 0;
+}
+
+/* ---------- Stovyklų formatai ---------- */
+
+.cmp-formats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cmp-format {
+  min-height: 540px;
+  justify-content: flex-end;
+}
+
+.cmp-format .treniruotes-13 {
+  max-width: 520px;
+}
+
+/* didelė kortelė – didesnė antraštė */
+.cmp-format .treniruotes-14 {
+  font-size: clamp(30px, 3vw, 44px);
+  line-height: 1.05;
+}
+
+.cmp-format__text {
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.5;
+  color: rgba(255,255,255,.86);
+}
+
+.cmp-note {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #485261;
+}
+
+.cmp-note__icon {
+  flex: none;
+  color: #1769c7;
+  display: grid;
+}
+
+/* ---------- Stovyklų akimirkos: slenkantis tinklelis + peržiūra (js/stovyklos.js) ----------
+   Tinklelis iš dviejų eilučių: kas penkta nuotrauka didelė (2 × 2), po jos – keturios mažos; matomos 4 kolonos,
+   kitos nuotraukos tęsiasi į dešinę. Nuotraukų kiekis neribojamas. Slenkama mygtukais, pele (tempiant) arba pirštu. */
+
+.cmp-slider {
+  --pad: clamp(16px, 3vw, 44px);
+  --gap: 14px;
+  --row: clamp(180px, 18vw, 280px);
+}
+
+.cmp-slider__track {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, var(--row));
+  grid-auto-columns: calc((100% - 3 * var(--gap)) / 4);
+  gap: var(--gap);
+  margin: 0 calc(var(--pad) * -1);
+  padding: 0 var(--pad);
+  scroll-padding-inline: var(--pad);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.cmp-slider__track::-webkit-scrollbar {
+  display: none;
+}
+
+.cmp-slider__track:focus-visible {
+  outline: 3px solid #1769c7;
+  outline-offset: 4px;
+}
+
+/* tempiant pele – be pritraukimo, kad judėtų sklandžiai */
+.cmp-slider__track.is-drag {
+  scroll-snap-type: none;
+  cursor: grabbing;
+}
+
+.cmp-slide {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.cmp-slide:nth-child(5n+1) {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* jei paskutinė nuotrauka liktų viena kolonoje – ji užima abi eilutes (be tuščio langelio) */
+.cmp-slide:last-child:nth-child(5n+2),
+.cmp-slide:last-child:nth-child(5n+4) {
+  grid-row: span 2;
+}
+
+.cmp-shot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #0b1725;
+  cursor: zoom-in;
+}
+
+.cmp-slider__track.is-drag .cmp-shot {
+  cursor: grabbing;
+}
+
+.cmp-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.cmp-shot:focus-visible {
+  outline: 3px solid #1769c7;
+  outline-offset: -3px;
+}
+
+.cmp-slider__nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.cmp-slider__bar {
+  flex: 1;
+  height: 2px;
+  margin-right: 14px;
+  border-radius: 2px;
+  background: rgba(11,23,37,.12);
+  overflow: hidden;
+}
+
+.cmp-slider__progress {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #0b1725;
+  transform-origin: left;
+  transform: scaleX(var(--p, .1));
+  transition: transform .15s linear;
+}
+
+.cmp-slider__btn {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  background: #0b1725;
+  color: #c6f72d;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background .25s, color .25s, opacity .25s;
+}
+
+.cmp-slider__btn:hover:not(:disabled) {
+  background: #c6f72d;
+  color: #0b1725;
+}
+
+.cmp-slider__btn:disabled {
+  opacity: .25;
+  cursor: default;
+}
+
+/* peržiūra per visą ekraną */
+.cmp-lightbox {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.cmp-lightbox[open] {
+  display: grid;
+  place-items: center;
+}
+
+.cmp-lightbox::backdrop {
+  background: rgba(11,23,37,.92);
+  backdrop-filter: blur(6px);
+}
+
+.cmp-lightbox__fig {
+  margin: 0;
+  touch-action: pan-y;
+}
+
+.cmp-lightbox__fig img {
+  display: block;
+  max-width: min(1400px, 100vw - 176px);
+  max-height: calc(100dvh - 140px);
+  width: auto;
+  height: auto;
+  border-radius: 20px;
+  user-select: none;
+  transition: opacity .2s;
+}
+
+.cmp-lightbox__fig img.is-loading {
+  opacity: 0;
+}
+
+.cmp-lightbox__btn, .cmp-lightbox__close {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  background: #c6f72d;
+  color: #0b1725;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform .25s;
+}
+
+.cmp-lightbox__btn:hover, .cmp-lightbox__close:hover {
+  transform: scale(1.08);
+}
+
+.cmp-lightbox__btn--prev {
+  left: 24px;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.cmp-lightbox__btn--next {
+  right: 24px;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.cmp-lightbox__close {
+  top: 20px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+}
+
+.cmp-lightbox__count {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  translate: -50% 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Planšetė ---------- */
+
+@media (max-width: 1100px) {
+  .cmp-hero .pg-hero__cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* planšetėje stovyklos eilutė – dvi kolonos: nuotrauka kairėje, informacija, datos ir mygtukas dešinėje */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .cmp-list .stovyklos-6 {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-areas: "img info" "img dates" "img btn";
+    align-items: start;
+    gap: 14px 28px;
+    padding: 16px 24px 16px 16px;
+  }
+  .cmp-list .stovyklos-12 {
+    grid-area: img;
+    height: 100%;
+    min-height: 190px;
+  }
+  .cmp-list .stovyklos-7 {
+    grid-area: info;
+  }
+  .cmp-list .stovyklos-10 {
+    grid-area: dates;
+  }
+  .cmp-list .stovyklos-14 {
+    grid-area: btn;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 960px) {
+  .cmp-formats {
+    grid-template-columns: 1fr;
+  }
+  .cmp-format {
+    min-height: 440px;
+  }
+}
+
+/* ---------- Telefonas ---------- */
+
+@media (max-width: 760px) {
+  .cmp-hero .hero-18 {
+    font-size: 10.4vw;
+  }
+  /* trys faktai telefone – eilutės: reikšmė kairėje, paaiškinimas dešinėje */
+  .cmp-hero .pg-facts--3 {
+    grid-template-columns: 1fr;
+  }
+  .cmp-hero .pg-facts--3 > div {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 14px 18px;
+    border-left: 0;
+  }
+  .cmp-hero .pg-facts--3 > div + div {
+    border-top: 1px solid rgba(255,255,255,.14);
+  }
+  .cmp-hero .pg-facts dd {
+    font-size: 20px;
+  }
+  .cmp-hero .pg-facts dt {
+    text-align: right;
+  }
+  .cmp-format {
+    min-height: 420px;
+  }
+  .cmp-note {
+    align-items: flex-start;
+    font-size: 15px;
+  }
+  .cmp-empty__icon {
+    width: 52px;
+    height: 52px;
+  }
+  /* telefone matomos 2 kolonos: didelė nuotrauka per visą plotį, toliau – keturios mažos */
+  .cmp-slider {
+    --gap: 10px;
+    --row: calc((100vw - 74px) / 2);
+  }
+  .cmp-slider__track {
+    grid-auto-columns: calc((100% - var(--gap)) / 2);
+  }
+  .cmp-shot {
+    border-radius: 20px;
+  }
+  .cmp-slider__btn {
+    width: 48px;
+    height: 48px;
+  }
+  /* peržiūra telefone: mygtukai apačioje, skaitiklis tarp jų */
+  .cmp-lightbox__fig img {
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 180px);
+    border-radius: 14px;
+  }
+  .cmp-lightbox__btn--prev, .cmp-lightbox__btn--next {
+    top: auto;
+    bottom: 20px;
+    translate: none;
+  }
+  .cmp-lightbox__btn--prev {
+    left: 20px;
+  }
+  .cmp-lightbox__btn--next {
+    right: 20px;
+  }
+  .cmp-lightbox__count {
+    bottom: 38px;
+  }
+  .cmp-lightbox__close {
+    top: 16px;
+    right: 16px;
+  }
+}
+
+/* .stovyklos-5 turi display:flex, todėl hidden reikia nurodyti atskirai */
+.cmp-list[hidden] {
+  display: none;
+}
