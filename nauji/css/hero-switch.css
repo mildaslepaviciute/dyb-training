@@ -1,0 +1,93 @@
+/* DYB Training – LAIKINAS vidinių puslapių hero palyginimas (su nuotrauka / be nuotraukos).
+   Prijungiamas visuose vidiniuose puslapiuose, ne pradžios. Išsirinkus variantą – ištrinti šį failą,
+   js/hero-switch.js ir jų <link>/<script> eilutes puslapiuose.
+   Būseną nustato js/hero-switch.js: <html data-hero="foto|be-foto">. */
+
+/* ---------- Hero be nuotraukos ----------
+   Nuimama nuotrauka ir jos tamsinimas, lygiavimas nesikeičia. Min. aukštis reikalingas tik nuotraukai,
+   be jos hero tokio aukščio, kiek turinio. Visi vertikalūs tarpai, ir apačia, lygūs hero vidiniam tarpui
+   --hs-gap (style.css .hero-2, mobiliajame pages.css .pg-hero), kaip tarp meniu ir naršymo kelio. */
+
+[data-hero="be-foto"] .pg-hero .hero-3,
+[data-hero="be-foto"] .pg-hero .hero-4 {
+  display: none;
+}
+
+[data-hero="be-foto"] .pg-hero {
+  --hs-gap: 48px;
+  min-height: 0;
+  gap: var(--hs-gap);
+  padding-bottom: var(--hs-gap);
+}
+
+/* ---------- Persijungiklis ---------- */
+
+.hero-switch {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #0b1725;
+  border: 1px solid rgba(255,255,255,.18);
+  box-shadow: 0 10px 30px rgba(11,23,37,.35);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.hero-switch__label {
+  padding: 0 8px 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255,255,255,.6);
+  white-space: nowrap;
+}
+
+.hero-switch button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .2s, color .2s;
+}
+
+.hero-switch button:hover {
+  background: rgba(255,255,255,.12);
+}
+
+.hero-switch button[aria-pressed="true"] {
+  background: #c6f72d;
+  color: #0b1725;
+}
+
+.hero-switch button:focus-visible {
+  outline: 2px solid #c6f72d;
+  outline-offset: 2px;
+}
+
+/* svetainės mobilaus vaizdo riba – 760px */
+@media (max-width: 760px) {
+  [data-hero="be-foto"] .pg-hero {
+    --hs-gap: 28px;
+  }
+  .hero-switch {
+    right: 10px;
+    bottom: 10px;
+  }
+  .hero-switch__label {
+    display: none;
+  }
+  .hero-switch button {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+}
